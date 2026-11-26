@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>THREADPOP | Cart</title>
+        <link href="assets/images/LogoWhite.png" rel="icon" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="assets/css/notification.css" rel="stylesheet">
+        <style>
+            :root {
+                --primary-yellow: #FFD700;
+                --dark-yellow: #FFC107;
+                --light-yellow: #FFF8DC;
+                --white: #FFFFFF;
+                --text-dark: #333333;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color: var(--white);
+                color: var(--text-dark);
+                overflow-x: hidden;
+            }
+
+            /* Top User Bar */
+            .user-bar {
+                background: linear-gradient(135deg, var(--primary-yellow), var(--dark-yellow));
+                padding: 8px 0;
+                font-size: 0.9rem;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 1040;
+                box-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+            }
+
+            /* Navigation */
+            .navbar {
+                background-color: var(--white) !important;
+                box-shadow: 0 2px 15px rgba(255, 215, 0, 0.1);
+                padding: 1rem 0;
+                margin-top: 40px;
+            }
+
+            .navbar-brand {
+                font-size: 2rem;
+                font-weight: bold;
+                color: var(--primary-yellow) !important;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-nav .nav-link {
+                color: var(--text-dark) !important;
+                font-weight: 500;
+                margin: 0 1rem;
+                position: relative;
+                transition: all 0.3s ease;
+            }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                color: var(--primary-yellow) !important;
+            }
+            .navbar-nav .nav-link:hover {
+                transform: translateY(-2px);
+            }
+
+            .navbar-nav .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background-color: var(--primary-yellow);
+                transition: width 0.3s ease;
+            }
+
+            .navbar-nav .nav-link:hover::after,
+            .navbar-nav .nav-link.active::after {
+                width: 100%;
+            }
+
+            .dropdown-menu {
+                border: 2px solid var(--light-yellow);
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+                padding: 1rem 0;
+                margin-top: 10px;
+            }
+
+            .dropdown-item {
+                padding: 12px 25px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+            .dropdown-item:hover {
+                background: linear-gradient(45deg, var(--light-yellow), transparent);
+                transform: translateX(5px);
+            }
+            .dropdown-item i {
+                margin-right: 10px;
+                color: var(--primary-yellow);
+                width: 20px;
+            }
+
+            .cart-badge {
+                background: var(--primary-yellow);
+                color: var(--text-dark);
+                font-size: 0.7rem;
+                font-weight: bold;
+                border-radius: 50px;
+                padding: 2px 7px;
+                margin-left: 2px;
+                vertical-align: top;
+            }
+
+            /* Cart page */
+            .cart-section {
+                margin-top: 120px;
+                padding: 60px 0 100px;
+                background: linear-gradient(135deg, var(--light-yellow) 0%, var(--white) 100%);
+                min-height: 80vh;
+            }
+
+            .section-title {
+                font-size: 3rem;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 3.5rem;
+                position: relative;
+            }
+
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100px;
+                height: 4px;
+                background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+                border-radius: 2px;
+            }
+
+            .cart-item {
+                background: var(--white);
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                padding: 1.2rem;
+                margin-bottom: 1.2rem;
+                display: flex;
+                align-items: center;
+                gap: 1.2rem;
+                transition: all 0.3s ease;
+            }
+
+            .cart-item:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+            }
+
+            .cart-thumb {
+                width: 90px;
+                height: 90px;
+                flex-shrink: 0;
+                border-radius: 15px;
+                background: linear-gradient(45deg, var(--light-yellow), var(--primary-yellow));
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                color: var(--white);
+            }
+
+            .cart-details {
+                flex: 1;
+                min-width: 0;
+            }
+            .cart-name {
+                font-size: 1.2rem;
+                font-weight: bold;
+                margin-bottom: 0.2rem;
+            }
+            .cart-unit {
+                color: #777;
+                font-size: 0.95rem;
+            }
+
+            .qty-control {
+                display: flex;
+                align-items: center;
+                border: 2px solid var(--light-yellow);
+                border-radius: 50px;
+                overflow: hidden;
+            }
+
+            .qty-control button {
+                width: 36px;
+                height: 36px;
+                border: none;
+                background: var(--light-yellow);
+                font-weight: bold;
+                transition: background 0.3s ease;
+            }
+
+            .qty-control button:hover {
+                background: var(--primary-yellow);
+            }
+            .qty-control span {
+                width: 40px;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .cart-total {
+                width: 100px;
+                text-align: right;
+                font-size: 1.2rem;
+                font-weight: bold;
+            }
+
+            .remove-btn {
+                background: none;
+                border: none;
+                color: #bbb;
+                font-size: 1.1rem;
+                transition: all 0.3s ease;
+            }
+            .remove-btn:hover {
+                color: #dc3545;
+                transform: scale(1.2);
+            }
+
+            /* Summary */
+            .summary-card {
+                background: var(--white);
+                border: 2px solid var(--light-yellow);
+                border-radius: 20px;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                position: sticky;
+                top: 150px;
+            }
+
+            .summary-card h4 {
+                font-weight: bold;
+                margin-bottom: 1.5rem;
+            }
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 0.8rem;
+            }
+            .summary-total {
+                display: flex;
+                justify-content: space-between;
+                font-size: 1.4rem;
+                font-weight: bold;
+                border-top: 2px solid var(--light-yellow);
+                padding-top: 1rem;
+                margin-top: 1rem;
+            }
+            .summary-total span:last-child {
+                color: var(--dark-yellow);
+            }
+
+            .ship-note {
+                font-size: 0.85rem;
+                color: #777;
+                margin-top: 0.5rem;
+            }
+
+            .promo-input {
+                flex: 1;
+                padding: 10px 18px;
+                border: 2px solid var(--light-yellow);
+                border-radius: 50px;
+            }
+            .promo-input:focus {
+                outline: none;
+                border-color: var(--primary-yellow);
+            }
+
+            .btn-custom {
+                background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+                border: none;
+                color: var(--text-dark);
+                padding: 15px 35px;
+                font-weight: bold;
+                border-radius: 50px;
+                transition: all 0.3s ease;
+                box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            .btn-custom:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+                color: var(--text-dark);
+            }
+
+            .btn-small {
+                background: var(--primary-yellow);
+                border: none;
+                color: var(--text-dark);
+                padding: 10px 20px;
+                border-radius: 25px;
+                font-weight: bold;
+            }
+            .btn-small:hover {
+                background: var(--dark-yellow);
+            }
+
+            .continue-link {
+                color: var(--text-dark);
+                text-decoration: none;
+                font-weight: 500;
+            }
+            .continue-link:hover {
+                color: var(--dark-yellow);
+            }
+
+            /* Empty state */
+            .empty-cart {
+                text-align: center;
+                padding: 4rem 1rem;
+            }
+            .empty-cart i {
+                font-size: 5rem;
+                color: var(--primary-yellow);
+                margin-bottom: 1.5rem;
+            }
+
+            /* Footer */
+            .footer {
+                background-color: var(--text-dark);
+                color: var(--white);
+                padding: 50px 0 20px;
+            }
+            .footer-section h5 {
+                color: var(--primary-yellow);
+                margin-bottom: 1rem;
+                font-weight: bold;
+            }
+            .footer-section ul {
+                list-style: none;
+                padding: 0;
+            }
+            .footer-section ul li {
+                margin-bottom: 0.5rem;
+            }
+            .footer-section ul li a {
+                color: var(--white);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+            .footer-section ul li a:hover {
+                color: var(--primary-yellow);
+            }
+            .social-icons a {
+                color: var(--white);
+                font-size: 1.5rem;
+                margin: 0 10px;
+                transition: all 0.3s ease;
+            }
+            .social-icons a:hover {
+                color: var(--primary-yellow);
+                transform: translateY(-3px);
+            }
+
+            @media (max-width: 768px) {
+                .section-title {
+                    font-size: 2rem;
+                }
+                .cart-item {
+                    flex-wrap: wrap;
+                }
+                .cart-total {
+                    width: auto;
+                    margin-left: auto;
+                }
+                .summary-card {
+                    position: static;
+                    margin-top: 1rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        
+        <!-- Pop-up Notification -->
+        <div id="toastContainer"></div>
+        <!-- Pop-up Notification -->
+        
+        <!-- Top User Bar -->
+        <div class="user-bar">
+            <div class="container">
+                <div class="text-end">
+                    <a class="text-decoration-none text-dark" href="sign-in.html"><strong>Register or Sign In</strong></a>
+                </div>
+            </div>
+        </div>
+        <!-- Top User Bar -->
+
+        <!-- Nav Bar -->
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html"><img src="assets/images/LogoDark.png" class="mb-2" width="50" height="50" alt="Logo">
+                    THREADPOP</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="my-account.html">My Account</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">Products</a>
+                            <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                                <li><a class="dropdown-item" href="index.html#products"><i class="fas fa-star"></i>Featured Products</a></li>
+                                <li><a class="dropdown-item" href="index.html#trending"><i class="fas fa-fire"></i>Trending Now</a></li>
+                                <li><a class="dropdown-item" href="index.html#new-arrivals"><i class="fas fa-plus"></i>New Arrivals</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-tshirt"></i>T-Shirts</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-user-tie"></i>Formal Wear</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-vest"></i>Jackets</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-socks"></i>Accessories</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href=""><i class="fas fa-heart"></i></a></li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Nav Bar -->
+
+        <!-- Cart Section -->
+        <section class="cart-section">
+            <div class="container">
+                <h2 class="section-title">Your Cart</h2>
+
+                <div class="row" id="cartContent">
+                    <div class="col-lg-8 mb-4">
+                        <!-- Card -->
+                        <div id="cartItems">
+                            <div class="cart-item">
+                                <div class="cart-thumb"><i class="fas fa-tshirt"></i></div>
+                                <div class="cart-details">
+                                    <div class="cart-name">Product Name</div>
+                                    <div class="cart-unit">Price</div>
+                                </div>
+                                <div class="qty-control">
+                                    <button onclick="" aria-label="Decrease">−</button>
+                                    <span>1</span>
+                                    <button onclick="" aria-label="Increase">+</button>
+                                </div>
+                                <div class="cart-total">Total Price</div>
+                                <button class="remove-btn" onclick="" title="Remove"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <!-- Card -->
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <a href="index.html" class="continue-link"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+                            <button class="btn-small" id="clearCart"><i class="fas fa-trash"></i> Clear Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- Product Summary -->
+                    <div class="col-lg-4">
+                        <div class="summary-card">
+                            <h4>Order Summary</h4>
+                            <div class="d-flex gap-2 mb-4">
+                                <input type="text" class="promo-input" id="promoCode" placeholder="Promo code">
+                                <button class="btn-small" id="applyPromo">Apply</button>
+                            </div>
+                            <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                            <div class="summary-row" id="discountRow" style="display:none;"><span>Discount (10%)</span><span id="discount">-$0.00</span></div>
+                            <div class="summary-row"><span>Shipping</span><span id="shipping">$0.00</span></div>
+                            <p class="ship-note" id="shipNote"></p>
+                            <div class="summary-total"><span>Total</span><span id="total">$0.00</span></div>
+                            <button class="btn btn-custom w-100 mt-4" id="checkoutBtn">Checkout <i class="fas fa-lock"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Summary -->
+
+                <!-- Empty Cart -->
+                <div class="empty-cart visually-hidden" id="emptyCart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>Your cart is empty</h3>
+                    <p class="mb-4">Looks like you haven't added anything yet.</p>
+                    <a href="index.html" class="btn btn-custom">Start Shopping</a>
+                </div>
+                <!-- Empty Cart -->
+            </div>
+        </section>
+        <!-- Cart Section -->
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-section">
+                            <h5>THREADPOP</h5>
+                            <p>Your premier destination for modern fashion. Quality clothing that expresses your unique style.</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-section">
+                            <h5>Quick Links</h5>
+                            <ul>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="search.html">Products</a></li>
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-section">
+                            <h5>Customer Service</h5>
+                            <ul>
+                                <li><a href="#">Size Guide</a></li>
+                                <li><a href="#">Shipping Info</a></li>
+                                <li><a href="#">Returns</a></li>
+                                <li><a href="#">FAQ</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="footer-section">
+                            <h5>Contact Info</h5>
+                            <ul>
+                                <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Street</li>
+                                <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                                <li><i class="fas fa-envelope"></i> threadpop.lk@gmail.com</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <hr style="border-color: #666; margin: 2rem 0 1rem;">
+                <div class="text-center">
+                    <p>&copy; 2025 THREADPOP ● All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- Footer -->
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+        <script src="assets/js/notification.js"></script>
+        
+    </body>
+
+</html>

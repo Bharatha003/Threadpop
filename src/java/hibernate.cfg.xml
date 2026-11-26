@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/threadpop?useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Mysql@2003</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <!--<property name="hibernate.hbm2ddl.auto">update</property>-->
+        <property name="show_sql">true</property>
+        <mapping class="hibernate.User"/>
+        <mapping class="hibernate.Address"/>
+        <mapping class="hibernate.Brand"/>
+        <mapping class="hibernate.Cart"/>
+        <mapping class="hibernate.Category"/>
+        <mapping class="hibernate.City"/>
+        <mapping class="hibernate.DeliveryType"/>
+        <mapping class="hibernate.Material"/>
+        <mapping class="hibernate.Order"/>
+        <mapping class="hibernate.OrderItem"/>
+        <mapping class="hibernate.OrderStatus"/>
+        <mapping class="hibernate.Product"/>
+        <mapping class="hibernate.Size"/>
+        <mapping class="hibernate.Status"/>
+    </session-factory>
+</hibernate-configuration>

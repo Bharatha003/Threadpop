@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>THREADPOP | SignIn</title>
+        <link href="assets/css/sign-in.css" rel="stylesheet" />
+        <link href="assets/images/LogoWhite.png" rel="icon" />
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="assets/css/newNotification.css" rel="stylesheet" />
+    </head>
+
+    <body>
+
+        <!-- Notification Toast -->
+        <div class="notification" id="notification">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i id="notificationIcon" class="fas fa-check-circle"></i>
+                <span><strong id="notificationText">Action completed successfully!</strong></span>
+            </div>
+        </div>
+        
+        <div class="signup-section"><br><br>
+            <div class="row align-items-center">
+
+                <div class="col-2"></div>
+
+                <div class="col-5">
+                    <div class="card signup-card shadow-sm p-4">
+                        <h4 class="mb-5 text-center fw-bold">Sign In</h2>
+                            <form class="col-10 mx-auto">
+<!--                                <div id="msgbox" class="alert alert-warning alert-dismissible fade show visually-hidden" role="alert">
+                                    <strong id="message"> </strong>
+                                </div>-->
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email address</label>
+                                    <input type="email" class="form-control" id="email" />
+                                </div>
+                                <div class="mb-5">
+                                    <label for="password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="password" />
+                                </div>
+                                <button type="button" onclick="signIn();" class="btn btn-warning w-100 rounded">Login</button>
+                            </form>
+                            <p class="text-center mt-3 small">New Member? <a class="link-warning" href="sign-up.html">Sign
+                                    Up here</a></p>
+                    </div>
+                </div>
+
+
+                <div id="carouselExampleSlidesOnly" class="col-4 carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="assets/images/Corousal1.png" class="d-block w-75 rounded" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets/images/Corousal2.png" class="d-block w-75 rounded" alt="...">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="assets/images/Corousal3.png" class="d-block w-75 rounded" alt="...">
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="assets/js/sign-in.js"></script>
+        <script src="assets/js/newNotification.js"></script>
+
+    </body>
+
+</html>
