@@ -7,36 +7,42 @@ async function loadAddressData() {
 
     const response = await fetch("LoadAddressData");
 
+    console.log(response);
     if (response.ok) {
         const json = await response.json();
+        console.log(json);
         if (json.status) {
             renderAddressCard(json);
-        } else if (json.message === "empty") {
-            document.getElementById("empty_address_view").classList.remove("visually-hidden");
         } else {
-            notifyError(json.message);
+            if (json.message === "empty") {
+                document.getElementById("address-card").classList.add("visually-hidden");
+                document.getElementById("empty-address-view").classList.remove("visually-hidden");
+            } else {
+                notifyError(json.message);
+            }
         }
     } else {
-        notifyError("Something went wrong")
+        notifyError(json.message);
     }
 
 }
 
-const address_card = document.getElementById("address_card");
-
 function renderAddressCard(json) {
-    
-    const addressListingBox = document.getElementById("addressList");
-    addressListingBox.innerHTML = "";
-    
+
+    const addressContainer = document.getElementById("address-container");
+    addressContainer.innerHTML = "";
+
+    console.log(json.addressList);
     json.addressList.forEach(address => {
-        let address_card_clone = address_card.cloneNode(true);
-        address_card_clone.querySelector("#address_card_name").innerHTML = address.user_id.name;
-        address_card_clone.querySelector("#address_card_line1").innerHTML = address.line1;
-        address_card_clone.querySelector("#address_card_line2").innerHTML = address.line2;
-        address_card_clone.querySelector("#address_card_pcode").innerHTML = address.postal_code;
-        address_card_clone.querySelector("#address_card_city").innerHTML = address.city_id.name;
-        addressListingBox.appendChild(address_card_clone);
+
+        let addressCardData = `<div class="address-card">
+                                    <p class="mb-1">${address.line1},</p>
+                                    <p class="mb-1">${address.line2},</p>
+                                    <p class="mb-1">${address.city.name}</p>
+                                    <p class="mb-3">${address.postal_code}</p>
+                                </div>`;
+        addressContainer.innerHTML += addressCardData;
+
     });
-    
+
 }

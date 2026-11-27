@@ -612,8 +612,8 @@
 
         </style>
     </head>
-
-    <body onload="getUserData(); getCityData(); loadOverview(); loadAddressData(); loadProductTableData(); loadProductData();">
+<!--loadOverviewData();-->
+    <body onload="getUserData(); getCityData(); loadAddressData(); loadProductTableData(); loadProductData();">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -858,7 +858,7 @@
 
                                     <div id="address-container">
                                         <!-- Card -->
-                                        <div class="address-card default">
+                                        <div class="address-card default" id="address-card">
                                             <h6><i class="fas fa-home"></i> Current Address</h6>
                                             <p class="mb-1"><strong>User Name</strong></p>
                                             <p class="mb-1">Line 1</p>
@@ -869,7 +869,7 @@
                                         <!-- Card -->
 
                                         <!-- Empty Card -->
-                                        <div class="address-card default p-4 text-center visually-hidden" id="empty_address_view">
+                                        <div class="address-card default p-4 text-center visually-hidden" id="empty-address-view">
                                             <i class="fas fa-home fs-3" style="color: var(--primary-yellow);"></i>
                                             <h3>Your Addresses are empty</h3>
                                             <p class="mb-4">Looks like you haven't added anything yet.</p>

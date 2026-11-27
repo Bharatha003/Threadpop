@@ -19,7 +19,6 @@ import javax.servlet.http.HttpServletResponse;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
@@ -44,22 +43,21 @@ public class LoadAddressData extends HttpServlet {
 
         Criteria c = s.createCriteria(Address.class);
         c.addOrder(Order.desc("id"));
-        c.add(Restrictions.eq("user_id", user));
+        c.add(Restrictions.eq("user", user));
         List<Address> addressList = c.list();
 
         if (addressList.isEmpty()) {
             responseJsonObject.addProperty("message", "empty");
         } else {
-
             responseJsonObject.add("addressList", gson.toJsonTree(addressList));
-            responseJsonObject.addProperty("status", true);
             System.out.println(gson.toJson(responseJsonObject));
-
-            String toJson = gson.toJson(responseJsonObject);
-            response.setContentType("application/json");
-            response.getWriter().write(toJson);
-            s.close();
+            responseJsonObject.addProperty("status", true);
         }
+
+        String toJson = gson.toJson(responseJsonObject);
+        response.setContentType("application/json");
+        response.getWriter().write(toJson);
+        s.close();
 
     }
 
