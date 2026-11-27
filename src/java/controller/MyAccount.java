@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package controller;
 
 import com.google.gson.Gson;
@@ -25,13 +24,14 @@ import model.Util;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
 /**
  *
  * @author Bharatha
  */
-@WebServlet(name="MyAccount", urlPatterns={"/MyAccount"})
+@WebServlet(name = "MyAccount", urlPatterns = {"/MyAccount"})
 public class MyAccount extends HttpServlet {
 
     @Override
@@ -39,6 +39,7 @@ public class MyAccount extends HttpServlet {
 
         HttpSession ses = request.getSession(false);
         if (ses != null && ses.getAttribute("user") != null) {
+
             User user = (User) ses.getAttribute("user");
             JsonObject responseObject = new JsonObject();
             responseObject.addProperty("firstName", user.getFirst_name());
@@ -51,18 +52,22 @@ public class MyAccount extends HttpServlet {
             Gson gson = new Gson();
             SessionFactory sf = HibernateUtil.getSessionFactory();
             Session s = sf.openSession();
-            
+
             Criteria c = s.createCriteria(Address.class);
+            c.addOrder(Order.desc("id"));
             c.add(Restrictions.eq("user", user));
-            if(!c.list().isEmpty()){
+            if (!c.list().isEmpty()) {
                 List<Address> addressList = c.list();
                 responseObject.add("addressList", gson.toJsonTree(addressList));
+            } else {
+                responseObject.addProperty("message", "empty");
             }
 
             String toJson = gson.toJson(responseObject);
             response.setContentType("application/json");
             response.getWriter().write(toJson);
-            
+            s.close();
+
         }
 
     }
@@ -86,6 +91,7 @@ public class MyAccount extends HttpServlet {
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
 
+        //Validations
         if (firstName.isEmpty()) {
             responseObject.addProperty("message", "Please enter your First Name!");
         } else if (lastName.isEmpty()) {
@@ -124,9 +130,9 @@ public class MyAccount extends HttpServlet {
                 c.add(Restrictions.eq("email", u.getEmail()));
                 if (!c.list().isEmpty()) {
                     User u1 = (User) c.list().get(0);
-
                     u1.setFirst_name(firstName);
                     u1.setLast_name(lastName);
+
                     if (!confirmPassword.isEmpty()) {
                         u1.setPassword(confirmPassword);
                     } else {
@@ -134,22 +140,46 @@ public class MyAccount extends HttpServlet {
                     }
 
                     City city = (City) s.load(City.class, cityId);
-                    Address address = new Address();
-                    address.setLine1(lineOne);
-                    address.setLine2(lineTwo);
-                    address.setPostal_code(postalCode);
-                    address.setCity(city);
-                    address.setUser(u1);
+
+                    Criteria c1 = s.createCriteria(Address.class);
+                    c1.addOrder(Order.desc("id"));
+                    c1.add(Restrictions.eq("user", u1));
+                    c1.add(Restrictions.eq("line1", lineOne.trim()).ignoreCase());
+                    c1.add(Restrictions.eq("line2", lineTwo.trim()).ignoreCase());
+                    c1.add(Restrictions.eq("postal_code", postalCode.trim()));
+                    c1.add(Restrictions.eq("city", city));
+
+                    List<Address> list = c1.list();
+
+                    if (!list.isEmpty()) {
+                        //Duplicate Address
+                        Address address = list.get(0);
+                        address.setLine1(lineOne);
+                        address.setLine2(lineTwo);
+                        address.setPostal_code(postalCode);
+                        address.setCity(city);
+
+                        s.saveOrUpdate(address);
+                    } else {
+                        //New Address
+                        Address address = new Address();
+                        address.setLine1(lineOne);
+                        address.setLine2(lineTwo);
+                        address.setPostal_code(postalCode);
+                        address.setCity(city);
+                        address.setUser(u1);
+
+                        s.save(address);
+                    }
 
                     ses.setAttribute("user", u1);
-
                     s.merge(u1);
-                    s.save(address);
 
                     s.beginTransaction().commit();
                     responseObject.addProperty("status", true);
-                    responseObject.addProperty("message", "Your Profile successfully Updated...");
+                    responseObject.addProperty("message", "success");
                     s.close();
+
                 }
             }
         }
@@ -159,5 +189,5 @@ public class MyAccount extends HttpServlet {
         response.getWriter().write(toJson);
 
     }
-    
+
 }
