@@ -4,26 +4,23 @@
  */
 
 
-async function signOut(){
-    
-        const response = await fetch("SignOut");
+async function signOut() {
+
+    const response = await fetch("SignOut");
+
+    if (response.ok) {
         
-        const popup=new Notification();
-        if (response.ok) {
-            const json = await response.json();
-            if (json.status) {
-                popup.success({
-                    message:"Logout Successful..."
-                });
-                window.location = "sign-in.html";
-            } else {
-                window.location.reload();
-            }
+        const json = await response.json();
+        
+        if (json.status) {
+            notifyInfo("Logout Successful");
+            window.location = "sign-in.html";
         } else {
-            popup.error({
-                message:"Logout Failed!"
-            });
-//            console.log("Logout Failed!");
+            notifyError(json.message);
         }
-    
+        
+    } else {
+        notifyError(json.message);
+    }
+
 }

@@ -29,12 +29,13 @@ public class SignOut extends HttpServlet {
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
         HttpSession ses = request.getSession(false);
+        Gson gson = new Gson();
+        
         if (ses != null && ses.getAttribute("user") != null) {
             ses.invalidate();
             responseObject.addProperty("status", true);
         }
-
-        Gson gson = new Gson();
+        
         String toJson = gson.toJson(responseObject);
         response.setContentType("application/json");
         response.getWriter().write(toJson);
