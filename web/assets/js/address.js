@@ -7,10 +7,9 @@ async function loadAddressData() {
 
     const response = await fetch("LoadAddressData");
 
-    console.log(response);
     if (response.ok) {
         const json = await response.json();
-        console.log(json);
+
         if (json.status) {
             renderAddressCard(json);
         } else {
@@ -32,7 +31,6 @@ function renderAddressCard(json) {
     const addressContainer = document.getElementById("address-container");
     addressContainer.innerHTML = "";
 
-    console.log(json.addressList);
     json.addressList.forEach(address => {
 
         let addressCardData = `<div class="address-card">

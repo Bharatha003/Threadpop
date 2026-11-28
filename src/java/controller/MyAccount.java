@@ -34,6 +34,7 @@ import org.hibernate.criterion.Restrictions;
 @WebServlet(name = "MyAccount", urlPatterns = {"/MyAccount"})
 public class MyAccount extends HttpServlet {
 
+    // Search User Details
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
@@ -72,6 +73,8 @@ public class MyAccount extends HttpServlet {
 
     }
 
+    
+    // Save or Update User Details
     @Override
     protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 

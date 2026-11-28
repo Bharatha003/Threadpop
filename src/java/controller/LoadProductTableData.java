@@ -36,6 +36,7 @@ public class LoadProductTableData extends HttpServlet {
 
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
+        Gson gson = new Gson();
 
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
@@ -44,34 +45,42 @@ public class LoadProductTableData extends HttpServlet {
 
         Criteria c = s.createCriteria(Product.class);
         c.addOrder(Order.desc("id"));
-        c.add(Restrictions.eq("user_id", user));
-        List<Product> productList = c.list();
+        c.add(Restrictions.eq("user", user));
+        responseObject.addProperty("productCount", c.list().size());
 
-        if (productList.isEmpty()) {
+        int offset = 0;
+        int limit = 5;
+
+        if (request.getParameter("offset") != null) {
+            offset = Integer.parseInt(request.getParameter("offset"));
+        }
+
+        if (request.getParameter("limit") != null) {
+            limit = Integer.parseInt(request.getParameter("limit"));
+        }
+
+        if (c.list().isEmpty()) {
             responseObject.addProperty("message", "empty");
         } else {
 
-            Gson gson = new Gson();
+            c.setFirstResult(offset);
+            c.setMaxResults(limit);
 
-            c.setFirstResult(0);
-            c.setMaxResults(5);
-
-            List<Product> allProductList = productList;
+            List<Product> allProductList = c.list();
             for (Product product : allProductList) {
                 product.setUser(null);
             }
 
-            responseObject.addProperty("productCount", allProductList.size());
             responseObject.add("productList", gson.toJsonTree(allProductList));
 
             responseObject.addProperty("status", true);
 
-            String toJson = gson.toJson(responseObject);
-            response.setContentType("application/json");
-            response.getWriter().write(toJson);
-            s.close();
-
         }
+
+        String toJson = gson.toJson(responseObject);
+        response.setContentType("application/json");
+        response.getWriter().write(toJson);
+        s.close();
 
     }
 

@@ -49,6 +49,10 @@ public class LoadAddressData extends HttpServlet {
         if (addressList.isEmpty()) {
             responseJsonObject.addProperty("message", "empty");
         } else {
+            for (Address ads : addressList) {
+                ads.setUser(null);
+            }
+            
             responseJsonObject.add("addressList", gson.toJsonTree(addressList));
             System.out.println(gson.toJson(responseJsonObject));
             responseJsonObject.addProperty("status", true);

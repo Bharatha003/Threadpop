@@ -10,8 +10,9 @@ async function loadProductTableData() {
 
     if (response.ok) {
         const json = await response.json();
+
         if (json.status) {
-            renderTable(json);
+            updateProductTableView(json);
         } else {
             if (json.message === "empty") {
                 document.getElementById("product-table").classList.add("visually-hidden");
@@ -26,30 +27,104 @@ async function loadProductTableData() {
 
 }
 
-function renderTable(json) {
+let paginationBtn = document.getElementById("pt-pagination-btn");
+let currentPage = 0;
+let productsPerPage = 5;
 
+function updateProductTableView(json) {
+
+    //Table Rows
     const productContainer = document.getElementById("product-container");
     productContainer.innerHTML = "";
 
     json.productList.forEach(product => {
         let tableData = `<tr>
-                            <td>${product.id}</td>
-                            <td>${product.title}</td>
+                            <td class="fw-bold">${product.id}</td>
+                            <td><div class="table-title" title="${product.title}">${product.title}</div></td>
                             <td>Rs.${product.price}.00</td>
                             <td>${product.qty}</td>
-                            <td>${product.category_id.name}</td>
-                            <td>${product.brand_id.name}</td>
-                            <td>${product.size_id.value}</td>
-                            <td>${product.material_id.name}</td>
-                            <td>${product.status_id}=='1'? "Active":"Inactive"</td>
-                            <td class="text-center"><a href="single-product.html?id=" + ${product.id}" title="View Product"><img src="book-images//" + ${product.id} + "//image1.jpg" style="height: 50px;" alt="${product.title}"/></a></td>
+                            <td>${product.category.name}</td>
+                            <td>${product.brand.name}</td>
+                            <td>${product.size.value}</td>
+                            <td>${product.material.name}</td>
+                            <td>${product.status.id !== '1' ? "Active" : "Inactive"}</td>
+                            <td class="text-center"><a href="single-product.html?id=${product.id}" title="View Product"><img src="product-images/${product.id}/image1.png" style="height: 50px;" alt="${product.title}"/></a></td>
                         </tr>`;
         productContainer.innerHTML += tableData;
     });
-    
-    
+
+    //Pagination
+    let paginationContainer = document.getElementById("pt-pagination-container");
+    paginationContainer.innerHTML = "";
+
+    let productCount = json.productCount;
+
+    let pages = Math.ceil(productCount / productsPerPage);
+
+    //Previous Button
+    if (currentPage !== 0) {
+        let paginationPrevBtnClone = paginationBtn.cloneNode(true);
+
+        paginationPrevBtnClone.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        paginationPrevBtnClone.addEventListener(
+                "click", (e) => {
+            currentPage--;
+            searchProductTableData(currentPage * productsPerPage);
+            e.preventDefault();
+        });
+        paginationContainer.appendChild(paginationPrevBtnClone);
+    }
+
+    //Middle Buttons
+    for (let i = 0; i < pages; i++) {
+        let paginationMiddleBtnClone = paginationBtn.cloneNode(true);
+
+        paginationMiddleBtnClone.innerHTML = i + 1;
+        paginationMiddleBtnClone.addEventListener(
+                "click", (e) => {
+            currentPage = i;
+            searchProductTableData(i * productsPerPage);
+            e.preventDefault();
+        });
+
+        if (i === Number(currentPage)) {
+            paginationMiddleBtnClone.className = "active";
+        } else {
+            paginationMiddleBtnClone.className = "";
+        }
+        paginationContainer.appendChild(paginationMiddleBtnClone);
+    }
+
+    //Next Button
+    if (currentPage !== (pages - 1)) {
+        let paginationNextBtnClone = paginationBtn.cloneNode(true);
+
+        paginationNextBtnClone.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        paginationNextBtnClone.addEventListener(
+                "click", (e) => {
+            currentPage++;
+            searchProductTableData(currentPage * productsPerPage);
+            e.preventDefault();
+        });
+        paginationContainer.appendChild(paginationNextBtnClone);
+    }
 
 }
+
+function searchProductTableData(offset) {
+
+    fetch(`LoadProductTableData?offset=${offset}&limit=${productsPerPage}`)
+            .then(res => res.json())
+            .then(json => {
+                if (json.status) {
+                    updateProductTableView(json);
+                }
+            })
+            .catch(err => console.error("Error loading products:", err));
+
+}
+
+
 
 // Add Product
 async function loadProductData() {
