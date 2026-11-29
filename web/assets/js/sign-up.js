@@ -30,19 +30,17 @@ async function signUp() {
     if (response.ok) {
         const json = await response.json();
         if (json.status) {
-            showNotification(response.json);
-            window.location = "verify-account.html";
+            if (json.message === "success") {
+                alert("Successfully Registered. Please check your Email for Verification Code");
+                window.location = "verify-account.html";
+            } else {
+                notifyError(json.message);
+            }
         } else {
-            showNotification(json.message,"error");
-//            document.getElementById("msgbox").classList.remove("visually-hidden");
-//            document.getElementById("message").innerHTML = json.message;
-//            console.log(json.message);
+            notifyError(json.message);
         }
     } else {
-        showNotification("Registration failed. Please try again...", "error");
-//        document.getElementById("msgbox").classList.remove("visually-hidden");
-//        document.getElementById("message").innerHTML = "Registration failed. Please try again...";
-//            console.log("Registration failed. Please try again");
+        notifyError("Registration failed. Please try again");
     }
 
 }

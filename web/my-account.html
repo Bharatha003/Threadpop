@@ -679,8 +679,8 @@
                                 <li><a class="dropdown-item" href="#"><i class="fas fa-socks"></i>Accessories</a></li>
                             </ul>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href=""><i class="fas fa-heart"></i></a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-heart"></i></a></li>
                         <li class="nav-item"><a class="nav-link" href="cart.html"><i class="fas fa-shopping-cart"></i></a></li>
                     </ul>
                 </div>
@@ -881,13 +881,11 @@
 
                                     <div id="address-container">
                                         <!-- Card -->
-                                        <div class="address-card default" id="address-card">
-                                            <h6><i class="fas fa-home"></i> Current Address</h6>
-                                            <p class="mb-1"><strong>User Name</strong></p>
-                                            <p class="mb-1">Line 1</p>
-                                            <p class="mb-1">Line 2</p>
-                                            <p class="mb-1">Postal Code</p>
-                                            <p class="mb-3">City Name</p>
+                                        <div class="address-card" id="address-card">
+                                            <p class="mb-1">Line 1,</p>
+                                            <p class="mb-1">Line 2,</p>
+                                            <p class="mb-1">City Name</p>
+                                            <p class="mb-3">Postal Code</p>
                                         </div>
                                         <!-- Card -->
 
@@ -1015,7 +1013,7 @@
                                         <div class="row">
                                             <!-- Price -->
                                             <div class="col-md-6 mb-3">
-                                                <label for="price" class="form-label">Price (LKR)</label>
+                                                <label for="price" class="form-label">Price(LKR)</label>
                                                 <input type="text" class="form-control" id="price" placeholder="0.00" pattern="^\d+(\.\d{2})?$">
                                             </div>
                                             <!-- Price -->
@@ -1119,7 +1117,7 @@
                             <div class="tab-pane fade" id="orders" role="tabpanel">
                                 <div class="content-card">
 
-                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div class="d-flex justify-content-between align-items-center">
                                         <h4><i class="fas fa-shopping-bag"></i> My Orders</h4>
                                     </div>
 
@@ -1210,18 +1208,12 @@
                                         <!-- Orders Table -->
 
                                         <!-- Pagination -->
-                                        <nav aria-label="Table pagination">
-                                            <ul class="pagination justify-content-center">
-                                                <li class="page-item" id="ot-pagination-container">
-                                                    <a class="page-link" href="#" id="ot-pagination-btn"><i class="fas fa-chevron-left"></i></a>
-                                                </li>
-                                                <!--                                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                                                                                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                                                                                <li class="page-item">
-                                                                                                    <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
-                                                                                                </li>-->
-                                            </ul>
-                                        </nav>
+                                        <div class="simple-pagination" id="ot-pagination-container" aria-label="Table pagination">
+                                            <a href="#" id="ot-pagination-btn"><i class="fas fa-chevron-left"></i></a>
+                                            <a href="#" class="active">1</a>
+                                            <a href="#">2</a>
+                                            <a href="#"><i class="fas fa-chevron-right"></i></a>
+                                        </div>
                                         <!-- Pagination -->
                                     </div>
 
@@ -1244,72 +1236,6 @@
 
             </div>
         </div>
-
-        <!--         Add Address Modal 
-                <div class="modal fade" id="addAddressModal" tabindex="-1" aria-labelledby="addAddressModalLabel" aria-hidden="true">
-                    <div class="modal-dialog modal-lg">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="addAddressModalLabel">
-                                    <i class="fas fa-plus"></i> Add New Address
-                                </h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-                                <form id="addAddressForm">
-                                    <div class="row">
-                                        <div class="col-md-6 mb-3">
-                                            <label for="addressName" class="form-label">Address Name</label>
-                                            <input type="text" class="form-control" id="addressName" placeholder="e.g., Home, Office" required>
-                                        </div>
-                                        <div class="col-md-6 mb-3">
-                                            <label for="recipientName" class="form-label">Recipient Name</label>
-                                            <input type="text" class="form-control" id="recipientName" placeholder="Full name" required>
-                                        </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="addressLine1" class="form-label">Address Line 1</label>
-                                        <input type="text" class="form-control" id="addressLine1" placeholder="Street address" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="addressLine2" class="form-label">Address Line 2 (Optional)</label>
-                                        <input type="text" class="form-control" id="addressLine2" placeholder="Apartment, suite, etc.">
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-4 mb-3">
-                                            <label for="city" class="form-label">City</label>
-                                            <input type="text" class="form-control" id="city" required>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <label for="state" class="form-label">State</label>
-                                            <input type="text" class="form-control" id="state" required>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <label for="zipCode" class="form-label">ZIP Code</label>
-                                            <input type="text" class="form-control" id="zipCode" required>
-                                        </div>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="phoneNumber" class="form-label">Phone Number</label>
-                                        <input type="tel" class="form-control" id="phoneNumber" placeholder="+1 (555) 123-4567">
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="setAsDefault">
-                                        <label class="form-check-label" for="setAsDefault">
-                                            Set as default address
-                                        </label>
-                                    </div>
-                                </form>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
-                                <button type="button" class="btn btn-custom" onclick="saveAddress()">
-                                    <i class="fas fa-save"></i> Save Address
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>-->
 
         <!-- Footer -->
         <footer class="footer">

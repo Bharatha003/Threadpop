@@ -35,6 +35,7 @@ public class VerifyAccount extends HttpServlet {
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
         HttpSession ses = request.getSession();
+        
         if (ses.getAttribute("email") == null) {
             responseObject.addProperty("message", "1");
         } else {
@@ -51,6 +52,7 @@ public class VerifyAccount extends HttpServlet {
 
             c1.add(crt1);
             c1.add(crt2);
+            
             if (c1.list().isEmpty()) {
                 responseObject.addProperty("message", "Invalid verification code!");
             } else {
@@ -63,7 +65,7 @@ public class VerifyAccount extends HttpServlet {
                 ses.setAttribute("user", u1);
 
                 responseObject.addProperty("status", true);
-                responseObject.addProperty("message", "Verification successfull");
+                responseObject.addProperty("message", "success");
                 
             }
             s.close();

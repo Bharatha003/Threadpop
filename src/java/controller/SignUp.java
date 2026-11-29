@@ -57,7 +57,7 @@ public class SignUp extends HttpServlet {
             responseObject.addProperty("message", "The password must contains at least letter,"
                     + " number with minimum eight characters long!");
         } else {
-            
+
             SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
             Session s = sessionFactory.openSession();
 
@@ -74,30 +74,35 @@ public class SignUp extends HttpServlet {
                 u1.setEmail(email);
                 u1.setPassword(password);
 
-                
                 final String verificationCode = Util.generateCode();
                 u1.setVerification(verificationCode);
                 u1.setCreated_at(new Date());
                 s.save(u1);
                 s.beginTransaction().commit();
-                
 
-                
                 new Thread(new Runnable() {
                     @Override
                     public void run() {
-                        Mail.sendMail(email, "THREADPOP - Verification Code", "<center><h3>Your Veification Code is :</h3><br/><br/><h1>" + verificationCode + "</h1><br/><br/><h5>©THREADPOP @ 2025</h5></center>");
+                        Mail.sendMail(email,
+                                "THREADPOP - Verification Code",
+                                "<div style=\"max-width:420px;margin:0 auto;padding:32px;font-family:Arial,sans-serif;"
+                                + "text-align:center;border:1px solid #eee;border-top:6px solid #FFC107;border-radius:8px;\">"
+                                + "<h2 style=\"margin:0 0 8px;color:#222;\">THREADPOP</h2>"
+                                + "<p style=\"color:#666;margin:0 0 24px;\">Your verification code is</p>"
+                                + "<div style=\"font-size:32px;font-weight:bold;letter-spacing:6px;color:#222;"
+                                + "background:#FFF8DC;padding:14px;border-radius:8px;\">" + verificationCode + "</div>"
+                                + "<p style=\"color:#999;font-size:12px;margin:24px 0 0;\">&copy; 2025 THREADPOP</p>"
+                                + "</div>");
                     }
                 }).start();
-                
-                
+
                 HttpSession ses = request.getSession();
                 ses.setAttribute("email", email);
-                
-                responseObject.addProperty("message", "Successfully Registered, Please check your Email...");
+
                 responseObject.addProperty("status", true);
+                responseObject.addProperty("message", "success");
             }
-            
+
             s.close();
         }
 
@@ -105,7 +110,6 @@ public class SignUp extends HttpServlet {
         response.setContentType("application/json");
         response.getWriter().write(responseText);
 
-        
     }
 
 }

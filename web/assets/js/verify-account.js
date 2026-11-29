@@ -29,17 +29,14 @@ async function verifyAccount() {
             window.location = "index.html";
         } else {
             if (json.message === "1") {
+                alert("You are not a Valid User!");
                 window.location = "sign-in.html";
             } else {
-                showNotification(json.message, "error");
-//                document.getElementById("msgbox").classList.remove("visually-hidden");
-//                document.getElementById("message").innerHTML = json.message;
+                notifyError(json.message);
             }
         }
     } else {
-        showNotification("Verification failed! Please try again...", "error");
-//        document.getElementById("msgbox").classList.remove("visually-hidden");
-//        document.getElementById("message").innerHTML = "Verification failed! Please try again...";
+        notifyError("Verification failed. Please try again!");
     }
 
 }
