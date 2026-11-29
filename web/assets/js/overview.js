@@ -3,23 +3,32 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
-async function loadOverview() {
+async function loadOverviewData() {
 
     const response = await fetch("LoadOverviewData");
 
     if (response.ok) {
+
         const json = await response.json();
-        document.getElementById("overviewOrder").innerHTML = "";
-        document.getElementById("overviewOrder").innerHTML = json.order;
 
-        document.getElementById("overviewProduct").innerHTML = "";
-        document.getElementById("overviewProduct").innerHTML = json.product;
+        if (json.status) {
+            document.getElementById("overviewProduct").innerHTML = "";
+            document.getElementById("overviewProduct").innerHTML = json.productCount;
 
-        document.getElementById("overviewAddress").innerHTML = "";
-        document.getElementById("overviewAddress").innerHTML = json.address;
+            document.getElementById("overviewOrder").innerHTML = "";
+            document.getElementById("overviewOrder").innerHTML = json.orderCount;
 
-        document.getElementById("overviewIncome").innerHTML = "";
-        document.getElementById("overviewIncome").innerHTML = "Rs." + json.income + ".00";
+            document.getElementById("overviewAddress").innerHTML = "";
+            document.getElementById("overviewAddress").innerHTML = json.addressCount;
+            console.log(json.productCount + " pc");
+            console.log(json.orderCount + " oc");
+            console.log(json.addressCount + " ac");
+        } else {
+            notifyError("Something went wrong!")
+        }
+
+    } else {
+        notifyError("Something went wrong with Overview!");
     }
 
 }

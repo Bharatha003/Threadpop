@@ -20,7 +20,7 @@ async function signOut() {
         }
         
     } else {
-        notifyError(json.message);
+        notifyError("Something went wrong with Sign Out!");
     }
 
 }

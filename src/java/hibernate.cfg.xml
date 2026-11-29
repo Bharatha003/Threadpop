@@ -17,7 +17,7 @@
         <mapping class="hibernate.City"/>
         <mapping class="hibernate.DeliveryType"/>
         <mapping class="hibernate.Material"/>
-        <mapping class="hibernate.Order"/>
+        <mapping class="hibernate.Orders"/>
         <mapping class="hibernate.OrderItem"/>
         <mapping class="hibernate.OrderStatus"/>
         <mapping class="hibernate.Product"/>

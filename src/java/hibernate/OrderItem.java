@@ -44,7 +44,7 @@ public class OrderItem implements Serializable{
     
     @ManyToOne
     @JoinColumn(name = "order_id")
-    private Order order;
+    private Orders order;
     
     @ManyToOne
     @JoinColumn(name = "product_id")
@@ -93,11 +93,11 @@ public class OrderItem implements Serializable{
         this.deliveryType = deliveryType;
     }
 
-    public Order getOrder() {
+    public Orders getOrder() {
         return order;
     }
 
-    public void setOrder(Order order) {
+    public void setOrder(Orders order) {
         this.order = order;
     }
 

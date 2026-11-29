@@ -19,8 +19,8 @@ import javax.persistence.Table;
  * @author Bharatha
  */
 @Entity
-@Table(name = "order")
-public class Order implements Serializable{
+@Table(name = "orders")
+public class Orders implements Serializable{
 
     @Id
     @Column(name = "id")
@@ -37,7 +37,7 @@ public class Order implements Serializable{
     @JoinColumn(name = "address_id")
     private Address address;
 
-    public Order() {
+    public Orders() {
     }
 
     public int getId() {
