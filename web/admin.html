@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THREADPOP | Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --dark-yellow: #FFC107;
+            --light-yellow: #FFF8DC;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --light-gray: #f8f9fa;
+            --border-color: #e9ecef;
+            --navbar-pad: 8px;
+            --logo-h: 56px;
+            --header-h: calc(var(--logo-h) + var(--navbar-pad) * 2);
+        }
+
+        html {
+            scroll-padding-top: var(--header-h);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            padding-top: var(--header-h);
+        }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 15px rgba(255, 215, 0, 0.15);
+            padding: var(--navbar-pad) 0;
+        }
+
+        .navbar-brand {
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar-logo {
+            height: var(--logo-h);
+            width: auto;
+            max-width: 50vw;
+            object-fit: contain;
+            display: block;
+        }
+
+
+        /* ---------- Buttons (same as the other pages) ---------- */
+        .btn-custom {
+            background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+            border: none;
+            color: var(--text-dark);
+            padding: 10px 24px;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            color: var(--text-dark);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--text-dark);
+            color: var(--text-dark);
+            padding: 8px 22px;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+            color: var(--text-dark);
+            transform: translateY(-4px);
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--light-yellow);
+            background: var(--white);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: var(--light-yellow);
+            border-color: var(--primary-yellow);
+            transform: translateY(-2px);
+        }
+
+        .icon-btn.danger:hover {
+            background: #ffe3e3;
+            border-color: #e17055;
+            color: #d63031;
+        }
+
+        /* ---------- Layout ---------- */
+        .admin-wrap {
+            padding: 2rem 0 4rem;
+        }
+
+        .admin-nav {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: calc(var(--header-h) + 20px);
+        }
+
+        .admin-nav .nav-link {
+            border-radius: 10px;
+            margin-bottom: 0.4rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 12px 18px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .admin-nav .nav-link:hover {
+            background-color: var(--light-yellow);
+            border-color: var(--primary-yellow);
+        }
+
+        .admin-nav .nav-link.active {
+            background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+            color: var(--text-dark);
+            border-color: var(--dark-yellow);
+        }
+
+        .admin-nav .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .page-heading {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid;
+            border-image: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow)) 1;
+            display: inline-block;
+        }
+
+        .content-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 1.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card h4 {
+            font-weight: bold;
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid var(--light-yellow);
+            padding-bottom: 0.5rem;
+        }
+
+        /* ---------- Dashboard ---------- */
+        .stat-card {
+            background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+            border-radius: 15px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-number {
+            font-size: 1.7rem;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .low-stock {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .low-stock li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .low-stock li:last-child {
+            border-bottom: none;
+        }
+
+        /* ---------- Toolbar / forms ---------- */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .toolbar .search-box {
+            flex: 1 1 220px;
+            position: relative;
+        }
+
+        .toolbar .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .toolbar .search-box input {
+            padding-left: 44px;
+            border-radius: 50px;
+        }
+
+        .toolbar select {
+            width: auto;
+            border-radius: 50px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px 15px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .size-picks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .size-picks label {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .size-picks input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .size-picks span {
+            display: inline-block;
+            min-width: 46px;
+            text-align: center;
+            padding: 8px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .size-picks input:checked + span {
+            background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+            border-color: var(--primary-yellow);
+        }
+
+        .size-picks input:focus-visible + span {
+            outline: 3px solid rgba(255, 215, 0, 0.5);
+            outline-offset: 2px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--primary-yellow);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--light-yellow);
+        }
+
+        /* ---------- Tables ---------- */
+        .table-custom {
+            background-color: var(--white);
+            border: 1px solid #EAECF0;
+            border-radius: 14px;
+            overflow: hidden;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 0;
+        }
+
+        .table-custom thead th {
+            background: linear-gradient(180deg, #FFFDF2, var(--primary-yellow));
+            color: #3b3200;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 14px 10px;
+            border: none;
+            vertical-align: middle;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table-custom tbody td {
+            color: #344054;
+            font-size: 0.9rem;
+            padding: 14px 10px;
+            border: none;
+            border-bottom: 1px solid #F2F4F7;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .table-custom tbody td:first-child {
+            color: #101828;
+            font-weight: 600;
+        }
+
+        .table-custom tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-custom tbody tr:hover td {
+            background-color: #FFFDF2;
+        }
+
+        .thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--light-yellow), var(--primary-yellow));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        button.status-badge {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            line-height: inherit;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button.status-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-pending { background-color: #ffeaa7; color: #e17055; }
+        .status-processing { background-color: #74b9ff; color: #0984e3; }
+        .status-shipped { background-color: #a29bfe; color: #6c5ce7; }
+        .status-delivered { background-color: #00b894; color: #00a085; }
+        .status-cancelled { background-color: #fab1a0; color: #d63031; }
+        .status-active { background-color: #00b894; color: #ffffff; }
+        .status-inactive { background-color: #e17055; color: #ffffff; }
+
+        .stock-low {
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        /* ---------- Pagination (same as My Account) ---------- */
+        .simple-pagination {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .simple-pagination a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--light-yellow);
+            background-color: var(--white);
+            color: var(--text-dark);
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .simple-pagination a:hover {
+            background-color: var(--light-yellow);
+            border-color: var(--primary-yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .simple-pagination a.active {
+            background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+            border-color: var(--primary-yellow);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .simple-pagination a.disabled {
+            border-color: #eee;
+            color: #ccc;
+            pointer-events: none;
+        }
+
+        /* ---------- Modals ---------- */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+            border-radius: 15px 15px 0 0;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-weight: bold;
+        }
+
+        .detail-list dt {
+            font-weight: 600;
+        }
+
+        .detail-list dd {
+            margin-bottom: 0.75rem;
+        }
+
+        /* ---------- Tablet and below ---------- */
+        @media (max-width: 991.98px) {
+            :root {
+                --logo-h: 48px;
+            }
+
+            .admin-wrap {
+                padding: 1.25rem 0 3rem;
+            }
+
+            /* menu becomes one swipeable row instead of a tall sticky column */
+            .admin-nav {
+                position: static;
+                padding: 0.6rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .admin-nav .nav {
+                flex-direction: row !important;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 0.5rem;
+            }
+
+            .admin-nav .nav-item {
+                flex: 0 0 auto;
+            }
+
+            .admin-nav .nav-link {
+                margin-bottom: 0;
+                white-space: nowrap;
+                padding: 10px 16px;
+            }
+
+            .content-card {
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            :root {
+                --logo-h: 40px;
+            }
+
+            .page-heading {
+                font-size: 1.5rem;
+            }
+
+            .toolbar select,
+            .toolbar .btn {
+                width: 100%;
+            }
+
+
+            .navbar .btn-outline-custom {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed-top">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand" href="admin.html">
+                <img src="assets/images/Logo.svg" class="navbar-logo" alt="THREADPOP">
+            </a>
+            <div class="d-flex gap-2">
+                <a href="index.html" class="btn btn-outline-custom"><i class="fas fa-store me-1"></i> View store</a>
+                <a href="#" class="btn btn-custom"><i class="fas fa-sign-out-alt me-1"></i> Log out</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar -->
+
+    <div class="container-fluid px-3 px-lg-4 admin-wrap">
+        <div class="row g-4">
+
+            <!-- Menu -->
+            <div class="col-lg-3 col-xl-2">
+                <div class="admin-nav">
+                    <div class="nav nav-pills flex-column" role="tablist">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-dashboard" type="button" role="tab"><i class="fas fa-chart-line"></i>Dashboard</button>
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-products" type="button" role="tab"><i class="fas fa-tshirt"></i>Products</button>
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-orders" type="button" role="tab"><i class="fas fa-shopping-bag"></i>Orders</button>
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-customers" type="button" role="tab"><i class="fas fa-users"></i>Customers</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-9 col-xl-10">
+                <div class="tab-content">
+
+                    <!-- Dashboard -->
+                    <div class="tab-pane fade show active" id="tab-dashboard" role="tabpanel">
+                        <h2 class="page-heading">Dashboard</h2>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                                    <div><div class="stat-number" id="statSales">LKR 1,254,300</div><div class="stat-label">Total sales</div></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                                    <div><div class="stat-number" id="statOrders">342</div><div class="stat-label">Orders</div></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
+                                    <div><div class="stat-number" id="statProducts">128</div><div class="stat-label">Products</div></div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                                    <div><div class="stat-number" id="statCustomers">1,024</div><div class="stat-label">Customers</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-xl-8">
+                                <div class="content-card">
+                                    <h4>Recent orders</h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-custom">
+                                            <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>#1042</td><td>Nimali Perera</td><td>2026-11-30</td><td>LKR 8,500</td><td><span class="status-badge status-pending">Pending</span></td></tr>
+                                                <tr><td>#1041</td><td>Kasun Silva</td><td>2026-11-30</td><td>LKR 12,200</td><td><span class="status-badge status-processing">Processing</span></td></tr>
+                                                <tr><td>#1040</td><td>Ayesha Fernando</td><td>2026-11-29</td><td>LKR 5,400</td><td><span class="status-badge status-shipped">Shipped</span></td></tr>
+                                                <tr><td>#1039</td><td>Ruwan Jayasuriya</td><td>2026-11-28</td><td>LKR 21,000</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
+                                                <tr><td>#1038</td><td>Dilini Rathnayake</td><td>2026-11-28</td><td>LKR 3,900</td><td><span class="status-badge status-cancelled">Cancelled</span></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4">
+                                <div class="content-card">
+                                    <h4>Low stock</h4>
+                                    <ul class="low-stock">
+                                        <li><span>Classic T-Shirt (M)</span><span class="stock-low">3 left</span></li>
+                                        <li><span>Denim Jacket (L)</span><span class="stock-low">5 left</span></li>
+                                        <li><span>Running Shoes (42)</span><span class="stock-low">6 left</span></li>
+                                        <li><span>Linen Shirt (S)</span><span class="stock-low">8 left</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <div class="tab-pane fade" id="tab-products" role="tabpanel">
+                        <h2 class="page-heading">Products</h2>
+                        <div class="content-card">
+                            <div class="toolbar">
+                                <div class="search-box"><i class="fas fa-search"></i><input type="text" class="form-control" placeholder="Search products" aria-label="Search products"></div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-custom">
+                                    <thead><tr><th>Image</th><th>Product</th><th>Category</th><th>Brand</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="thumb"><i class="fas fa-tshirt"></i></span></td>
+                                            <td>Classic T-Shirt</td><td>T-Shirts</td><td>Nike</td><td>LKR 4,500</td><td class="stock-low">3</td>
+                                            <td><button type="button" class="status-badge status-active">Active</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="thumb"><i class="fas fa-tshirt"></i></span></td>
+                                            <td>Denim Jacket</td><td>Jackets</td><td>Levi's</td><td>LKR 12,900</td><td class="stock-low">5</td>
+                                            <td><button type="button" class="status-badge status-active">Active</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="thumb"><i class="fas fa-tshirt"></i></span></td>
+                                            <td>Running Shoes</td><td>Shoes</td><td>Adidas</td><td>LKR 18,500</td><td>24</td>
+                                            <td><button type="button" class="status-badge status-active">Active</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="thumb"><i class="fas fa-tshirt"></i></span></td>
+                                            <td>Linen Shirt</td><td>T-Shirts</td><td>Zara</td><td>LKR 7,200</td><td>41</td>
+                                            <td><button type="button" class="status-badge status-inactive">Hidden</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="simple-pagination" aria-label="Products pagination">
+                                <a href="#" class="disabled"><i class="fas fa-chevron-left"></i></a>
+                                <a href="#" class="active">1</a>
+                                <a href="#">2</a>
+                                <a href="#">3</a>
+                                <a href="#"><i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders -->
+                    <div class="tab-pane fade" id="tab-orders" role="tabpanel">
+                        <h2 class="page-heading">Orders</h2>
+                        <div class="content-card">
+                            <div class="toolbar">
+                                <div class="search-box"><i class="fas fa-search"></i><input type="text" class="form-control" placeholder="Search by order or customer" aria-label="Search orders"></div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-custom">
+                                    <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>#1042</td><td>Nimali Perera</td><td>2026-11-30</td><td>2</td><td>LKR 8,500</td><td><span class="status-badge status-pending">Pending</span></td>
+                                            <td><button class="icon-btn" data-bs-toggle="modal" data-bs-target="#orderModal" aria-label="Edit order"><i class="fas fa-pen"></i></button></td></tr>
+                                        <tr><td>#1041</td><td>Kasun Silva</td><td>2026-11-30</td><td>1</td><td>LKR 12,200</td><td><span class="status-badge status-processing">Processing</span></td>
+                                            <td><button class="icon-btn" data-bs-toggle="modal" data-bs-target="#orderModal" aria-label="Edit order"><i class="fas fa-pen"></i></button></td></tr>
+                                        <tr><td>#1040</td><td>Ayesha Fernando</td><td>2026-11-29</td><td>3</td><td>LKR 5,400</td><td><span class="status-badge status-shipped">Shipped</span></td>
+                                            <td><button class="icon-btn" data-bs-toggle="modal" data-bs-target="#orderModal" aria-label="Edit order"><i class="fas fa-pen"></i></button></td></tr>
+                                        <tr><td>#1039</td><td>Ruwan Jayasuriya</td><td>2026-11-28</td><td>4</td><td>LKR 21,000</td><td><span class="status-badge status-delivered">Delivered</span></td>
+                                            <td><button class="icon-btn" data-bs-toggle="modal" data-bs-target="#orderModal" aria-label="Edit order"><i class="fas fa-pen"></i></button></td></tr>
+                                        <tr><td>#1038</td><td>Dilini Rathnayake</td><td>2026-11-28</td><td>1</td><td>LKR 3,900</td><td><span class="status-badge status-cancelled">Cancelled</span></td>
+                                            <td><button class="icon-btn" data-bs-toggle="modal" data-bs-target="#orderModal" aria-label="Edit order"><i class="fas fa-pen"></i></button></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="simple-pagination" aria-label="Orders pagination">
+                                <a href="#" class="disabled"><i class="fas fa-chevron-left"></i></a>
+                                <a href="#" class="active">1</a>
+                                <a href="#">2</a>
+                                <a href="#"><i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers -->
+                    <div class="tab-pane fade" id="tab-customers" role="tabpanel">
+                        <h2 class="page-heading">Customers</h2>
+                        <div class="content-card">
+                            <div class="toolbar">
+                                <div class="search-box"><i class="fas fa-search"></i><input type="text" class="form-control" placeholder="Search by name or email" aria-label="Search customers"></div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table table-custom">
+                                    <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Orders</th><th>Status</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Nimali Perera</td><td>nimali@example.com</td><td>077 123 4567</td><td>2026-03-12</td><td>6</td><td><button type="button" class="status-badge status-active">Active</button></td></tr>
+                                        <tr><td>Kasun Silva</td><td>kasun@example.com</td><td>071 234 5678</td><td>2026-05-02</td><td>2</td><td><button type="button" class="status-badge status-active">Active</button></td></tr>
+                                        <tr><td>Ayesha Fernando</td><td>ayesha@example.com</td><td>076 345 6789</td><td>2026-07-19</td><td>9</td><td><button type="button" class="status-badge status-active">Active</button></td></tr>
+                                        <tr><td>Dilini Rathnayake</td><td>dilini@example.com</td><td>070 456 7890</td><td>2026-09-30</td><td>1</td><td><button type="button" class="status-badge status-inactive">Blocked</button></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="simple-pagination" aria-label="Customers pagination">
+                                <a href="#" class="disabled"><i class="fas fa-chevron-left"></i></a>
+                                <a href="#" class="active">1</a>
+                                <a href="#">2</a>
+                                <a href="#"><i class="fas fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order details -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderModalTitle">Order #1042</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label" for="orderStatus">Order status</label>
+                    <select class="form-select" id="orderStatus">
+                        <option selected>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-custom" id="updateStatusBtn">Update status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
