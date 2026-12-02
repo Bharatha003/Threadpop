@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package model;
 
 /**
@@ -10,7 +9,8 @@ package model;
  * @author Bharatha
  */
 public class Util {
-public static String generateCode() {
+
+    public static String generateCode() {
         int random = (int) (Math.random() * 100000);
         return String.format("%06d", random);
     }
@@ -38,4 +38,5 @@ public static String generateCode() {
     public static boolean isMobileValid(String mobile) {
         return mobile.matches("^07[0145678][0-9]{7}$");
     }
+    
 }

@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package controller;
 
 import com.google.gson.Gson;
@@ -31,7 +30,7 @@ import org.hibernate.criterion.Restrictions;
  *
  * @author Bharatha
  */
-@WebServlet(name="AddToCart", urlPatterns={"/AddToCart"})
+@WebServlet(name = "AddToCart", urlPatterns = {"/AddToCart"})
 public class AddToCart extends HttpServlet {
 
     @Override
@@ -39,6 +38,7 @@ public class AddToCart extends HttpServlet {
 
         String prId = request.getParameter("prId");
         String qty = request.getParameter("qty");
+
         Gson gson = new Gson();
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
@@ -49,22 +49,26 @@ public class AddToCart extends HttpServlet {
             responseObject.addProperty("message", "Invalid product Quantity!");
         } else {
 
-            
             SessionFactory sf = HibernateUtil.getSessionFactory();
             Session s = sf.openSession();
             Transaction tr = s.beginTransaction();
 
             Product product = (Product) s.get(Product.class, Integer.valueOf(prId));
+
             if (product == null) {
-                responseObject.addProperty("message", "Product not found");
-            } else { 
+                responseObject.addProperty("message", "Product not found!");
+            } else {
                 User user = (User) request.getSession().getAttribute("user");
-                if (user != null) { 
+
+                if (user != null) {
+                    // Logged User
                     Criteria c1 = s.createCriteria(Cart.class);
                     c1.add(Restrictions.eq("user", user));
                     c1.add(Restrictions.eq("product", product));
-                    if (c1.list().isEmpty()) { 
-                        if (Integer.parseInt(qty) <= product.getQty()) { 
+
+                    if (c1.list().isEmpty()) {
+                        // Cart add
+                        if (Integer.parseInt(qty) <= product.getQty()) {
                             Cart cart = new Cart();
                             cart.setQty(Integer.parseInt(qty));
                             cart.setUser(user);
@@ -73,26 +77,34 @@ public class AddToCart extends HttpServlet {
                             s.save(cart);
                             tr.commit();
                             responseObject.addProperty("status", true);
-                            responseObject.addProperty("message", "Product add to cart successfully...");
+                            responseObject.addProperty("message", "Product added to Cart Successfully");
                         } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut quantity!");
+                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
                         }
-                    } else { 
+
+                    } else {
+                        // Cart update
                         Cart cart = (Cart) c1.uniqueResult();
                         int newQty = cart.getQty() + Integer.parseInt(qty);
+
                         if (newQty <= product.getQty()) {
                             cart.setQty(newQty);
                             s.update(cart);
                             tr.commit();
                             responseObject.addProperty("status", true);
-                            responseObject.addProperty("message", "Product cart successfully updated...");
+                            responseObject.addProperty("message", "Product Cart Successfully Updated");
                         } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut quantity!");
+                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
                         }
+
                     }
-                } else { 
+
+                } else {
+                    // Guest User
                     HttpSession ses = request.getSession();
+
                     if (ses.getAttribute("sessionCart") == null) {
+                        // Do not have Session Cart
                         if (Integer.parseInt(qty) <= product.getQty()) {
                             ArrayList<Cart> sessCarts = new ArrayList<>();
                             Cart cart = new Cart();
@@ -102,43 +114,54 @@ public class AddToCart extends HttpServlet {
                             sessCarts.add(cart);
                             ses.setAttribute("sessionCart", sessCarts);
                             responseObject.addProperty("status", true);
-                            responseObject.addProperty("message", "Product added to the cart");
+                            responseObject.addProperty("message", "Product added to Cart Successfully");
                         } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut quantity!");
+                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
                         }
-                    } else { 
+
+                    } else {
+                        // Session Cart have
                         ArrayList<Cart> sessionList = (ArrayList<Cart>) ses.getAttribute("sessionCart");
                         Cart foundedCart = null;
+
                         for (Cart cart : sessionList) {
                             if (cart.getProduct().getId() == product.getId()) {
-                                foundedCart = cart; 
+                                foundedCart = cart;
                                 break;
                             }
                         }
+
                         if (foundedCart != null) {
+                            // Cart update
                             int newQty = foundedCart.getQty() + Integer.parseInt(qty);
+
                             if (newQty <= product.getQty()) {
                                 foundedCart.setUser(null);
                                 foundedCart.setQty(newQty);
                                 responseObject.addProperty("status", true);
-                                responseObject.addProperty("message", "Product cart updated...");
+                                responseObject.addProperty("message", "Product Cart Successfully Updated");
                             } else {
-                                responseObject.addProperty("message", "Insufficient Prodcut quantity!");
+                                responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
                             }
+
                         } else {
+                            // Cart add
                             if (Integer.parseInt(qty) <= product.getQty()) {
-                                foundedCart = new Cart(); 
+                                foundedCart = new Cart();
                                 foundedCart.setQty(Integer.parseInt(qty));
                                 foundedCart.setUser(null);
                                 foundedCart.setProduct(product);
                                 sessionList.add(foundedCart);
                                 responseObject.addProperty("status", true);
-                                responseObject.addProperty("message", "Product added to the cart...");
+                                responseObject.addProperty("message", "Product added to Cart Successfully");
                             } else {
                                 responseObject.addProperty("message", "Insufficient Prodcut quantity!");
                             }
+
                         }
+
                     }
+
                 }
             }
 
@@ -149,5 +172,5 @@ public class AddToCart extends HttpServlet {
         response.getWriter().write(toJson);
 
     }
-    
+
 }
