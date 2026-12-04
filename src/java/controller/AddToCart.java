@@ -11,7 +11,6 @@ import hibernate.HibernateUtil;
 import hibernate.Product;
 import hibernate.User;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -164,6 +163,8 @@ public class AddToCart extends HttpServlet {
 
                 }
             }
+
+            s.close();
 
         }
 
