@@ -775,7 +775,7 @@
         </style>
     </head>
 
-    <body onload="getUserAndAddressData(); loadOverviewData(); getCityData(); loadProductTableData(); loadProductData(); loadOrderTableData();">
+    <body onload="getUserAndAddressData(); loadOverviewData(); getCityData(); loadProductTableData(0); loadProductData(); loadOrderTableData();">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -891,19 +891,19 @@
                                     <div class="row mb-5">
                                         <div class="col-md-4">
                                             <div class="stat-card">
-                                                <div class="stat-number" id="overviewProduct">5</div>
+                                                <div class="stat-number" id="overviewProduct">0</div>
                                                 <div class="stat-label">My Products</div>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="stat-card">
-                                                <div class="stat-number" id="overviewOrder">12</div>
+                                                <div class="stat-number" id="overviewOrder">0</div>
                                                 <div class="stat-label">Total Orders</div>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="stat-card">
-                                                <div class="stat-number" id="overviewAddress">3</div>
+                                                <div class="stat-number" id="overviewAddress">0</div>
                                                 <div class="stat-label">Addresses</div>
                                             </div>
                                         </div>

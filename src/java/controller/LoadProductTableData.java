@@ -30,58 +30,51 @@ import org.hibernate.criterion.Restrictions;
  */
 @WebServlet(name = "LoadProductTableData", urlPatterns = {"/LoadProductTableData"})
 public class LoadProductTableData extends HttpServlet {
-
+    
+    private static final int MAX_RESULT = 5;
+    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+        
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
         Gson gson = new Gson();
-
+        
+        int firstResult = Integer.parseInt(request.getParameter("fr"));
+        
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
-
+        
         User user = (User) request.getSession().getAttribute("user");
-
+        
         Criteria c = s.createCriteria(Product.class);
         c.addOrder(Order.desc("id"));
         c.add(Restrictions.eq("user", user));
         responseObject.addProperty("productCount", c.list().size());
 
-        int offset = 0;
-        int limit = 5;
-
-        if (request.getParameter("offset") != null) {
-            offset = Integer.parseInt(request.getParameter("offset"));
-        }
-
-        if (request.getParameter("limit") != null) {
-            limit = Integer.parseInt(request.getParameter("limit"));
-        }
-
         if (c.list().isEmpty()) {
             responseObject.addProperty("message", "empty");
         } else {
-
-            c.setFirstResult(offset);
-            c.setMaxResults(limit);
-
+            
+            c.setFirstResult(firstResult);
+            c.setMaxResults(MAX_RESULT);
+            
             List<Product> allProductList = c.list();
             for (Product product : allProductList) {
                 product.setUser(null);
             }
-
+            
             responseObject.add("productList", gson.toJsonTree(allProductList));
-
+            
             responseObject.addProperty("status", true);
-
+            
         }
-
+        
         String toJson = gson.toJson(responseObject);
         response.setContentType("application/json");
         response.getWriter().write(toJson);
         s.close();
-
+        
     }
-
+    
 }

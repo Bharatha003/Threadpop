@@ -154,12 +154,11 @@ function updateProductView(json) {
     // Pagination
     paginationContainer.innerHTML = "";
 
-
     document.getElementById("all-product-count").innerHTML = "";
     document.getElementById("all-product-count").innerHTML = allProductCount;
 
-    let productPerPage = 6;
-    let pages = Math.ceil(allProductCount / productPerPage);
+    let productsPerPage = 6;
+    let pages = Math.ceil(allProductCount / productsPerPage);
 
     // Previouse Button
     if (currentPage !== 0) {
@@ -169,7 +168,7 @@ function updateProductView(json) {
         paginationPrevBtnClone.addEventListener(
                 "click", (e) => {
             currentPage--;
-            searchProduct(currentPage * productPerPage);
+            searchProduct(currentPage * productsPerPage);
             e.preventDefault();
         });
         paginationContainer.appendChild(paginationPrevBtnClone);
@@ -183,7 +182,7 @@ function updateProductView(json) {
         paginationMiddleBtnClone.addEventListener(
                 "click", (e) => {
             currentPage = i;
-            searchProduct(i * productPerPage);
+            searchProduct(i * productsPerPage);
             e.preventDefault();
         });
 
@@ -204,7 +203,7 @@ function updateProductView(json) {
         paginationNextBtnClone.addEventListener(
                 "click", (e) => {
             currentPage++;
-            searchProduct(currentPage * productPerPage);
+            searchProduct(currentPage * productsPerPage);
             e.preventDefault();
         });
 
