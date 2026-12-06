@@ -20,9 +20,6 @@ async function loadOverviewData() {
 
             document.getElementById("overviewAddress").innerHTML = "";
             document.getElementById("overviewAddress").innerHTML = json.addressCount;
-            console.log(json.productCount + " pc");
-            console.log(json.orderCount + " oc");
-            console.log(json.addressCount + " ac");
         } else {
             notifyError("Something went wrong!")
         }

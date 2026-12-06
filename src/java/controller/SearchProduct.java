@@ -14,7 +14,6 @@ import hibernate.Product;
 import hibernate.Size;
 import hibernate.Status;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -24,6 +23,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.MatchMode;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
@@ -41,38 +41,59 @@ public class SearchProduct extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         Gson gson = new Gson();
-        JsonObject resposeObject = new JsonObject();
-        resposeObject.addProperty("status", false);
+        JsonObject responseObject = new JsonObject();
+        responseObject.addProperty("status", false);
 
         JsonObject requestJsonObject = gson.fromJson(request.getReader(), JsonObject.class);
+
+        String searchText = requestJsonObject.get("searchText").getAsString();
+        String categoryName = requestJsonObject.get("categoryName").getAsString();
+        String brandName = requestJsonObject.get("brandName").getAsString();
+        String materialName = requestJsonObject.get("materialName").getAsString();
+        String sizeValue = requestJsonObject.get("sizeValue").getAsString();
+        String minPriceStr = requestJsonObject.get("minPrice").getAsString();
+        String maxPriceStr = requestJsonObject.get("maxPrice").getAsString();
+        String sortValue = requestJsonObject.get("sortValue").getAsString();
+
+        Double minPrice = (minPriceStr != null && !minPriceStr.isEmpty()) ? Double.valueOf(minPriceStr) : null;
+        Double maxPrice = (maxPriceStr != null && !maxPriceStr.isEmpty()) ? Double.valueOf(maxPriceStr) : null;
 
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
 
+        // All Products
         Criteria c1 = s.createCriteria(Product.class);
 
-        if (requestJsonObject.has("brandName")) {
-            String brandName = requestJsonObject.get("brandName").getAsString();
-
-            Criteria c2 = s.createCriteria(Brand.class);
-            c2.add(Restrictions.eq("name", brandName));
-            Brand brand = (Brand) c2.uniqueResult();
-
-            c1.add(Restrictions.eq("brand", brand));
+        // Text Search
+        if (!searchText.isEmpty()) {
+            c1.add(Restrictions.or(
+                    Restrictions.ilike("title", searchText, MatchMode.ANYWHERE),
+                    Restrictions.ilike("description", searchText, MatchMode.ANYWHERE)
+            ));
         }
 
-        if (requestJsonObject.has("categoryName")) {
-            String categoryName = requestJsonObject.get("categoryName").getAsString();
+        // Category Search
+        if (!categoryName.isEmpty() && !categoryName.equals("All")) {
 
-            Criteria c3 = s.createCriteria(Category.class);
-            c3.add(Restrictions.eq("name", categoryName));
-            Category category = (Category) c3.uniqueResult();
+            Criteria c2 = s.createCriteria(Category.class);
+            c2.add(Restrictions.eq("name", categoryName));
+            Category category = (Category) c2.uniqueResult();
 
             c1.add(Restrictions.eq("category", category));
         }
 
-        if (requestJsonObject.has("materialName")) {
-            String materialName = requestJsonObject.get("materialName").getAsString();
+        // Brand Search
+        if (!brandName.isEmpty() && !brandName.equals("All")) {
+
+            Criteria c3 = s.createCriteria(Brand.class);
+            c3.add(Restrictions.eq("name", brandName));
+            Brand brand = (Brand) c3.uniqueResult();
+
+            c1.add(Restrictions.eq("brand", brand));
+        }
+
+        // Material Search
+        if (!materialName.isEmpty() && !materialName.equals("All")) {
 
             Criteria c4 = s.createCriteria(Material.class);
             c4.add(Restrictions.eq("name", materialName));
@@ -81,8 +102,8 @@ public class SearchProduct extends HttpServlet {
             c1.add(Restrictions.eq("material", material));
         }
 
-        if (requestJsonObject.has("sizeValue")) {
-            String sizeValue = requestJsonObject.get("sizeValue").getAsString();
+        // Size Search
+        if (!sizeValue.isEmpty() && !sizeValue.equals("All")) {
 
             Criteria c5 = s.createCriteria(Size.class);
             c5.add(Restrictions.eq("value", sizeValue));
@@ -91,16 +112,27 @@ public class SearchProduct extends HttpServlet {
             c1.add(Restrictions.eq("size", size));
         }
 
-        if (requestJsonObject.has("priceStart") && requestJsonObject.has("priceEnd")) {
-            double priceStart = requestJsonObject.get("priceStart").getAsDouble();
-            double priceEnd = requestJsonObject.get("priceEnd").getAsDouble();
-
-            c1.add(Restrictions.ge("price", priceStart));
-            c1.add(Restrictions.le("price", priceEnd));
+        // Price Search
+        if (minPrice != null && minPrice > 0) {
+            c1.add(Restrictions.ge("price", minPrice));
         }
 
-        if (requestJsonObject.has("sortValue")) {
-            String sortValue = requestJsonObject.get("sortValue").getAsString();
+        if (maxPrice != null && maxPrice > 0) {
+            c1.add(Restrictions.le("price", maxPrice));
+        }
+        //        if (requestJsonObject.has("minPrice") || requestJsonObject.has("maxPrice")) {
+//
+//            if (minPrice == 0 && maxPrice == 0 && minPrice < maxPrice) {
+//                c1.add(Restrictions.ge("price", minPrice));
+//                c1.add(Restrictions.le("price", maxPrice));
+//            } else {
+//                responseObject.addProperty("message", "Enter price values correctly!");
+//            }
+//        }
+
+        // Sort Search
+        if (!sortValue.isEmpty()) {
+
             if (sortValue.equals("Newest First")) {
                 c1.addOrder(Order.desc("id"));
             } else if (sortValue.equals("Oldest First")) {
@@ -116,11 +148,14 @@ public class SearchProduct extends HttpServlet {
             }
         }
 
+        // Product Status
         Status status = (Status) s.get(Status.class, SearchProduct.ACTIVE_ID);
         c1.add(Restrictions.eq("status", status));
 
-        resposeObject.addProperty("allProductCount", c1.list().size());
+        // Product Count
+        responseObject.addProperty("allProductCount", c1.list().size());
 
+        // Pagination
         if (requestJsonObject.has("firstResult")) {
             int firstResult = requestJsonObject.get("firstResult").getAsInt();
             c1.setFirstResult(firstResult);
@@ -132,13 +167,13 @@ public class SearchProduct extends HttpServlet {
             product.setUser(null);
         }
 
-        s.close();
+        responseObject.add("productList", gson.toJsonTree(productList));
+        responseObject.addProperty("status", true);
 
-        resposeObject.add("productList", gson.toJsonTree(productList));
-        resposeObject.addProperty("status", true);
         response.setContentType("application/json");
-        String toJson = gson.toJson(resposeObject);
+        String toJson = gson.toJson(responseObject);
         response.getWriter().write(toJson);
+        s.close();
 
     }
 
