@@ -3,6 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
+async function  cartOnLoadFunctions() {
+    
+    const response = await fetch("CheckSessionCart");
+    loadCartItems();
+
+    if (!response.ok) {
+        notifyError("Something went wrong, Try again shortly!");
+    }
+
+}
+
 async function loadCartItems() {
 
     const cartContainer = document.getElementById("cart-container");
@@ -94,7 +105,7 @@ async function decreaseQty(productId) {
 
             if (json.status) {
                 if (json.message === "success") {
-                    qty.value = newQty;
+//                    qty.value = newQty;
                     loadCartItems();
                 } else {
                     notifyError(json.message);
@@ -126,7 +137,7 @@ async function increaseQty(productId) {
 
         if (json.status) {
             if (json.message === "success") {
-                qty.value = newQty;
+//                qty.value = newQty;
                 loadCartItems();
             } else {
                 notifyError(json.message);

@@ -16,27 +16,27 @@ public class Util {
     }
 
     public static boolean isEmailValid(String email) {
-        return email.matches("^[a-zA-Z0-9_!#$%&’*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$");
+        return email != null && email.matches("^[a-zA-Z0-9_!#$%&’*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$");
     }
 
     public static boolean isPasswordValid(String password) {
-        return password.matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$");
+        return password != null && password.matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$");
     }
 
     public static boolean isCodeValid(String code) {
-        return code.matches("^\\d{4,5}$");
+        return code != null && code.matches("^\\d{4,5}$");
     }
 
     public static boolean isInteger(String value) {
-        return value.matches("^\\d+$");
+        return value != null && value.matches("^\\d+$");
     }
 
     public static boolean isDouble(String text) {
-        return text.matches("^\\d+(\\.\\d{2})?$");
+        return text != null && text.matches("^\\d+(\\.\\d{2})?$");
     }
 
     public static boolean isMobileValid(String mobile) {
-        return mobile.matches("^07[0145678][0-9]{7}$");
+        return mobile != null && mobile.matches("^07[0145678][0-9]{7}$");
     }
-    
+
 }

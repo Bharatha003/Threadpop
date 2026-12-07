@@ -49,7 +49,7 @@ public class LoadCartItems extends HttpServlet {
             List<Cart> cartList = c.list();
 
             if (cartList.isEmpty()) {
-                responseObject.addProperty("status", "empty");
+                responseObject.addProperty("message", "empty");
             } else {
                 for (Cart cart : cartList) {
                     cart.getProduct().setUser(null);

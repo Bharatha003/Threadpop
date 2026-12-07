@@ -391,7 +391,7 @@
             }
 
             .cart-item .qty-control input {
-                flex: 0 0 48px;          
+                flex: 0 0 48px;
                 width: 48px;
                 height: 36px;
                 padding: 0;
@@ -604,7 +604,7 @@
         </style>
     </head>
 
-    <body onload="loadCartItems();">
+    <body onload="cartOnLoadFunctions();">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -717,8 +717,9 @@
                             <div class="summary-row"><span>Items Quantity</span><span id="total-qty">8</span></div>
                             <p class="ship-note" id="shipNote"></p>
                             <div class="summary-total"><span>Total</span><span id="total-amount">LKR 2000.00</span></div>
-                            <button class="btn btn-custom w-100 mt-4" id="checkoutBtn">Checkout <i
-                                    class="fas fa-lock"></i></button>
+                            <a class="btn btn-custom w-100 mt-4" href="checkout.html">
+                                Checkout <i class="fas fa-lock"></i>
+                            </a>
                         </div>
                     </div>
                     <!-- Product Summary -->

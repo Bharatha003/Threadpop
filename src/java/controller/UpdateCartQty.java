@@ -89,7 +89,8 @@ public class UpdateCartQty extends HttpServlet {
                     HttpSession ses = request.getSession();
 
                     if (ses.getAttribute("sessionCart") == null) {
-                        responseObject.addProperty("message", "Something went wrong, Please add the product to cart again!");
+                        responseObject.addProperty("message",
+                                "Something went wrong, Please add the product to cart again!");
                     } else {
 
                         ArrayList<Cart> sessionList = (ArrayList<Cart>) ses.getAttribute("sessionCart");
@@ -123,6 +124,8 @@ public class UpdateCartQty extends HttpServlet {
 
                 }
             }
+
+            s.close();
 
         }
 

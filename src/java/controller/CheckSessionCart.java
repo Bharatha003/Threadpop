@@ -4,8 +4,6 @@
  */
 package controller;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import hibernate.Cart;
 import hibernate.HibernateUtil;
 import hibernate.Product;
@@ -44,13 +42,12 @@ public class CheckSessionCart extends HttpServlet {
                 Session s = sf.openSession();
                 Transaction tr = s.beginTransaction();
 
-                Criteria c = s.createCriteria(Cart.class);
-                c.add(Restrictions.eq("user", user));
-
                 for (Cart sesCart : sessionCart) {
 
                     Product product = (Product) s.get(Product.class, sesCart.getProduct().getId());
 
+                    Criteria c = s.createCriteria(Cart.class);
+                    c.add(Restrictions.eq("user", user));
                     c.add(Restrictions.eq("product", sesCart.getProduct()));
 
                     if (c.list().isEmpty()) {
@@ -71,6 +68,7 @@ public class CheckSessionCart extends HttpServlet {
                 tr.commit();
 
                 request.getSession().setAttribute("sessionCart", null);
+//                request.getSession().removeAttribute("sessionCart");
                 s.close();
             }
         }

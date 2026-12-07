@@ -30,7 +30,7 @@ import org.hibernate.criterion.Restrictions;
  *
  * @author Bharatha
  */
-@WebServlet(name = "RemoveFromCart", urlPatterns = {"/RemoveFromCart"})
+@WebServlet(name = "RemoveFromCart", urlPatterns = { "/RemoveFromCart" })
 public class RemoveFromCart extends HttpServlet {
 
     @Override
@@ -70,6 +70,7 @@ public class RemoveFromCart extends HttpServlet {
                         for (Cart cart : cartList) {
                             s.delete(cart);
                         }
+
                         tr.commit();
 
                         responseObject.addProperty("status", true);
