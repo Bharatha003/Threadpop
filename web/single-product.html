@@ -5,7 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>THREADPOP | Classic T-Shirt</title>
-        <link href="images/LogoWhite.png" rel="icon" />
+        <link href="assets/images/LogoWhite.png" rel="icon" />
         <!-- Bootstrap CSS -->
         <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -160,7 +160,7 @@
             .main-product-image {
                 width: 100%;
                 height: 500px;
-                background: linear-gradient(45deg, var(--light-yellow), var(--primary-yellow));
+                background: linear-gradient(45deg, var(--light-yellow), var(--light-yellow));
                 border-radius: 20px;
                 display: flex;
                 align-items: center;
@@ -187,7 +187,7 @@
             .thumbnail {
                 width: 80px;
                 height: 80px;
-                background: linear-gradient(45deg, var(--light-yellow), var(--primary-yellow));
+                background: linear-gradient(45deg, var(--light-yellow), var(--light-yellow));
                 border-radius: 10px;
                 display: flex;
                 align-items: center;
@@ -270,6 +270,21 @@
                 margin-left: 10px;
             }
 
+            .price-row {
+                display: flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 1.5rem;
+            }
+
+            .price-row span.product-price {
+                margin: 0;
+            }
+
+            .price-row .original-price {
+                margin-left: 0;
+            }
 
             .product-options {
                 margin-bottom: 2rem;
@@ -487,65 +502,136 @@
             }
 
             .product-card {
-                background-color: var(--white);
-                border-radius: 20px;
+                background: var(--white);
+                border-radius: 15px;
                 overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
                 transition: all 0.3s ease;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-                height: 100%;
+                border: 1px solid transparent;
                 position: relative;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
             }
 
             .product-card:hover {
-                transform: translateY(-10px) scale(1.02);
-                box-shadow: 0 20px 50px rgba(255, 215, 0, 0.2);
+                transform: translateY(-5px);
+                box-shadow: 0 15px 35px rgba(255, 215, 0, 0.2);
+                border-color: var(--primary-yellow);
             }
 
             .product-image {
-                height: 200px;
-                background: linear-gradient(45deg, var(--light-yellow), var(--primary-yellow));
+                width: 100%;
+                height: 250px;
+                background: var(--white);
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 3rem;
-                color: var(--white);
                 position: relative;
                 overflow: hidden;
+            }
+
+            .product-image a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+                padding: 10px;
+            }
+
+            .product-image img {
+                max-width: 100%;
+                max-height: 100%;
+                width: auto;
+                height: auto;
+                object-fit: contain;
+                display: block;
             }
 
             .product-info {
                 padding: 1.5rem;
-                text-align: center;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
             }
 
-            .product-title {
-                font-size: 1.1rem;
-                font-weight: bold;
-                margin-bottom: 0.5rem;
-                color: var(--text-dark);
-            }
-
-            .product-price {
+            .product-name {
                 font-size: 1.2rem;
                 font-weight: bold;
-                color: var(--primary-yellow);
+                color: var(--text-dark);
+                max-width: 100%;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                line-clamp: 1;
+                -webkit-box-orient: vertical;
+                word-break: break-word;
+            }
+
+            .product-badges {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
                 margin-bottom: 1rem;
             }
 
-            .btn-product {
+            .product-badge-item {
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+                padding: 3px 7px;
+                border-radius: 25px;
+                font-size: 0.75rem;
+                font-weight: bold;
+                color: var(--text-dark);
+            }
+
+            .badge-category {
+                background: var(--light-yellow);
+                border: 1px solid var(--primary-yellow);
+            }
+
+            .badge-size {
+                background: var(--white);
+                border: 1px solid var(--text-dark);
+            }
+
+            .product-price {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .current-price {
+                font-size: 1.4rem;
+                font-weight: bold;
+                color: var(--primary-yellow);
+            }
+
+            .product-actions {
+                display: flex;
+                gap: 0.5rem;
+                margin-top: auto;
+            }
+
+            .btn-add-cart {
+                flex: 1;
                 background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
                 border: none;
                 color: var(--text-dark);
-                padding: 10px 22px;
-                border-radius: 25px;
+                padding: 10px 14px;
+                font-size: 0.85rem;
                 font-weight: bold;
+                border-radius: 25px;
                 transition: all 0.3s ease;
                 box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
                 text-transform: uppercase;
-                letter-spacing: 1px;
+                letter-spacing: 0.5px;
             }
 
-            .btn-product:hover {
+            .btn-add-cart:hover {
                 transform: translateY(-4px);
                 box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
                 color: var(--text-dark);
@@ -797,9 +883,10 @@
                 }
             }
         </style>
+        <link href="assets/css/notification.css" rel="stylesheet"/>
     </head>
 
-    <body>
+    <body onload="loadProductData();">
 
         <!-- Top User Bar -->
         <div class="user-bar">
@@ -866,18 +953,18 @@
                     <!-- Product Images -->
                     <div class="col-lg-6">
                         <div class="product-image-container">
-                            <div class="main-product-image" id="mainImage">
-                                <i class="fas fa-tshirt"></i>
+                            <div class="main-product-image">
+                                <img src="#" id="product-main-img" alt="1"/>
                             </div>
                             <div class="image-thumbnails">
                                 <div class="thumbnail active" data-icon="fa-tshirt">
-                                    <i class="fas fa-tshirt"></i>
+                                    <img src="#" id="product-img-one" alt="1"/>
                                 </div>
                                 <div class="thumbnail" data-icon="fa-tag">
-                                    <i class="fas fa-tag"></i>
+                                    <img src="#" id="product-img-two" alt="2"/>
                                 </div>
                                 <div class="thumbnail" data-icon="fa-star">
-                                    <i class="fas fa-star"></i>
+                                    <img src="#" id="product-img-three" alt="3"/>
                                 </div>
                             </div>
                         </div>
@@ -887,14 +974,14 @@
                     <!-- Product Details -->
                     <div class="col-lg-6">
                         <div class="product-details">
-                            <h1>Classic T-Shirt</h1>
+                            <h1 id="product-title">Classic T-Shirt</h1>
 
                             <div class="product-badges">
-                                <span class="product-badge-item badge-category" id="productCategory"><i
-                                        class="fas fa-tag"></i> T-Shirts
+                                <span class="product-badge-item badge-category" id="product-category">
+                                    <i class="fas fa-tag"></i> T-Shirts
                                 </span>
-                                <span class="product-badge-item badge-size" id="productSize"><i
-                                        class="fas fa-ruler-horizontal"></i>XXL
+                                <span class="product-badge-item badge-size" id="product-size">
+                                    <i class="fas fa-ruler-horizontal"></i>XXL
                                 </span>
                             </div>
 
@@ -909,22 +996,22 @@
                                 <span class="rating-text">(4.5/5) - 234 reviews</span>
                             </div>
 
-                            <div class="product-price">
-                                $29.99
-                                <span class="original-price">$39.99</span>
+                            <div class="price-row">
+                                <span class="product-price" id="product-price">LKR 0</span>
+                                <span class="original-price" id="product-before-price">LKR 0</span>
                             </div>
 
                             <div class="quantity-selector">
                                 <span class="quantity-label">Quantity:</span>
                                 <div class="quantity-controls">
-                                    <button class="quantity-btn" id="decreaseBtn">-</button>
-                                    <input type="text" class="quantity-input" id="quantityInput" value="1" />
-                                    <button class="quantity-btn" id="increaseBtn">+</button>
+                                    <button class="quantity-btn" id="decrease-btn">-</button>
+                                    <input type="text" class="quantity-input" id="add-to-cart-qty" value="1" />
+                                    <button class="quantity-btn" id="increase-btn">+</button>
                                 </div>
                             </div>
 
                             <div class="action-buttons">
-                                <button class="btn btn-custom" id="addToCartBtn">
+                                <button class="btn btn-custom" id="add-to-cart-main-btn">
                                     <i class="fas fa-shopping-cart"></i> Add to Cart
                                 </button>
                                 <button class="btn btn-buy-now" id="buyNowBtn">
@@ -938,19 +1025,19 @@
                                         <i class="fas fa-shipping-fast"
                                            style="font-size: 2rem; color: var(--primary-yellow); margin-bottom: 10px;"></i>
                                         <div><strong>Free Shipping</strong></div>
-                                    <small>On orders $50+</small>
+                                        <small>On orders $50+</small>
                                     </div>
                                     <div class="col-4 text-center">
                                         <i class="fas fa-undo"
                                            style="font-size: 2rem; color: var(--primary-yellow); margin-bottom: 10px;"></i>
                                         <div><strong>Easy Returns</strong></div>
-                                    <small>30-day policy</small>
+                                        <small>30-day policy</small>
                                     </div>
                                     <div class="col-4 text-center">
                                         <i class="fas fa-medal"
                                            style="font-size: 2rem; color: var(--primary-yellow); margin-bottom: 10px;"></i>
                                         <div><strong>Premium Quality</strong></div>
-                                    <small>100% Cotton</small>
+                                        <small>100% Cotton</small>
                                     </div>
                                 </div>
                             </div>
@@ -989,12 +1076,13 @@
                             <p>Our Products are the perfect addition to any wardrobe. Crafted with attention to detail
                                 and comfort in mind, this product offers:</p>
                             <ul>
-                                <li><strong>Brand: </strong><span>NIKE</span></li>
-                                <li><strong>Material: </strong><span>Cotton</span></li>
+                                <li><strong>Brand: </strong><span id="product-brand">NIKE</span></li>
+                                <li><strong>Material: </strong><span id="product-material">Cotton</span></li>
+                                <li><strong>Availability: </strong><span class="fw-bold" id="product-qty">0</span> Items Available</li>
                                 <li><strong>Care: </strong> Machine washable, tumble dry low</li>
                                 <li><strong>Origin: </strong> Ethically sourced and manufactured</li>
                             </ul>
-                            <p>This versatile piece can be dressed up or down for any occasion that suits your personal
+                            <p id="product-description">This versatile piece can be dressed up or down for any occasion that suits your personal
                                 style.</p>
                         </div>
 
@@ -1099,56 +1187,40 @@
         <!-- Related Products -->
         <section class="related-products">
             <div class="container">
+
                 <h2 class="section-title">You May Also Like</h2>
-                <div class="row">
-                    <div class="col-lg-3 col-md-6 mb-4">
+
+                <div class="row" id="similar-product-container">
+                    <!-- Card -->
+                    <div class="col-lg-3 col-md-6 mb-4" id="similar-product-card">
                         <div class="product-card">
                             <div class="product-image">
-                                <i class="fas fa-user-tie"></i>
+                                <a href="#" id="similar-product-img-a">
+                                    <img src="#" id="similar-product-img" alt="Product ID">
+                                </a>
                             </div>
                             <div class="product-info">
-                                <h4 class="product-title">Formal Shirt</h4>
-                                <p class="product-price">$59.99</p>
-                                <button class="btn btn-product">Add to Cart</button>
+                                <div class="product-name" id="similar-product-title" title="Classic T-ShirtClassic T-Shirt">
+                                    Classic T-ShirtClassic T-Shirt
+                                </div>
+                                <div class="product-badges">
+                                    <span class="product-badge-item badge-category" id="similar-product-category">
+                                        <i class="fas fa-tag"></i> T-Shirts
+                                    </span>
+                                    <span class="product-badge-item badge-size" id="similar-product-size">
+                                        <i class="fas fa-ruler-horizontal"></i>XXL
+                                    </span>
+                                </div>
+                                <div class="product-price"><span class="current-price" id="similar-product-price">LKR 0</span></div>
+                                <div class="product-actions">
+                                    <button class="btn-add-cart" id="similar-product-add-to-cart-btn">
+                                        <i class="fas fa-cart-plus"></i> Add to Cart
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="product-card">
-                            <div class="product-image">
-                                <i class="fas fa-vest"></i>
-                            </div>
-                            <div class="product-info">
-                                <h4 class="product-title">Casual Jacket</h4>
-                                <p class="product-price">$89.99</p>
-                                <button class="btn btn-product">Add to Cart</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="product-card">
-                            <div class="product-image">
-                                <i class="fas fa-hoodie"></i>
-                            </div>
-                            <div class="product-info">
-                                <h4 class="product-title">Trendy Hoodie</h4>
-                                <p class="product-price">$79.99</p>
-                                <button class="btn btn-product">Add to Cart</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="product-card">
-                            <div class="product-image">
-                                <i class="fas fa-hat-cowboy"></i>
-                            </div>
-                            <div class="product-info">
-                                <h4 class="product-title">Style Cap</h4>
-                                <p class="product-price">$34.99</p>
-                                <button class="btn btn-product">Add to Cart</button>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Card -->
                 </div>
             </div>
         </section>
@@ -1218,67 +1290,77 @@
         <!-- Page Up Button -->
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+        <script src="assets/js/notification.js"></script>
+        <script src="assets/js/single-product.js"></script>
+
         <script>
-            // Smooth scrolling for navigation links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    const href = this.getAttribute('href');
-                    if (href === '#')
-                        return;
-                    e.preventDefault();
-                    const target = document.querySelector(href);
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-
-            // Navbar scroll effect and page-up button
-            window.addEventListener('scroll', function () {
-                const navbar = document.querySelector('.navbar');
-                const pageUpBtn = document.getElementById('pageUpBtn');
-
-                if (window.scrollY > 50) {
-                    navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-                    navbar.style.backdropFilter = 'blur(10px)';
-                } else {
-                    navbar.style.backgroundColor = '#FFFFFF';
-                    navbar.style.backdropFilter = 'none';
-                }
-
-                // Show/hide page up button
-                if (window.scrollY > 300) {
-                    pageUpBtn.classList.add('show');
-                } else {
-                    pageUpBtn.classList.remove('show');
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#')
+                    return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
                 }
             });
+        });
 
-            // Page up button functionality
-            document.getElementById('pageUpBtn').addEventListener('click', function () {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
+        // Navbar scroll effect and page-up button
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            const pageUpBtn = document.getElementById('pageUpBtn');
+
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            } else {
+                navbar.style.backgroundColor = '#FFFFFF';
+                navbar.style.backdropFilter = 'none';
+            }
+
+            // Show/hide page up button
+            if (window.scrollY > 300) {
+                pageUpBtn.classList.add('show');
+            } else {
+                pageUpBtn.classList.remove('show');
+            }
+        });
+
+        // Page up button functionality
+        document.getElementById('pageUpBtn').addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
             });
+        });
 
-            // Image thumbnail functionality
-            document.querySelectorAll('.thumbnail').forEach(thumbnail => {
-                thumbnail.addEventListener('click', function () {
-                    // Remove active class from all thumbnails
-                    document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
-                    // Add active class to clicked thumbnail
-                    this.classList.add('active');
+        // Image thumbnail functionality
+        const mainImg = document.getElementById('product-main-img');
 
-                    // Change main image icon
-                    const iconClass = this.getAttribute('data-icon');
-                    const mainImage = document.getElementById('mainImage');
-                    mainImage.innerHTML = `<i class="fas ${iconClass}"></i>`;
-                });
-            });
+        document.querySelector('.image-thumbnails').addEventListener('click', function (e) {
+
+            const thumbnail = e.target.closest('.thumbnail');
+            if (!thumbnail)
+                return;
+
+            // active class eka wenas karanna
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+
+            // click karapu thumbnail eke image eka main image ekata
+            const thumbImg = thumbnail.querySelector('img');
+            if (thumbImg) {
+                mainImg.src = thumbImg.src;
+                mainImg.alt = thumbImg.alt;
+            }
+        });
 
         </script>
     </body>

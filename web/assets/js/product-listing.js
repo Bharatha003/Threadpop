@@ -3,10 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
-// My Products
-async function loadProductTableData() {
+// My Products---
+async function loadProductTableData(firstResult) {
 
-    const response = await fetch("LoadProductTableData");
+    const response = await fetch("LoadProductTableData?fr=" + firstResult);
 
     if (response.ok) {
         const json = await response.json();
@@ -22,14 +22,13 @@ async function loadProductTableData() {
             }
         }
     } else {
-        notifyError("Something went wrong");
+        notifyError("Something went wrong with loading My Products!");
     }
 
 }
 
 let paginationBtn = document.getElementById("pt-pagination-btn");
 let currentPage = 0;
-let productsPerPage = 5;
 
 function updateProductTableView(json) {
 
@@ -41,13 +40,15 @@ function updateProductTableView(json) {
         let tableData = `<tr>
                             <td class="fw-bold">${product.id}</td>
                             <td><div class="table-title" title="${product.title}">${product.title}</div></td>
-                            <td>Rs.${product.price}.00</td>
+                            <td>LKR ${new Intl.NumberFormat("en-US",
+                {minimumFractionDigits: 2})
+                .format(product.price)}</td>
                             <td>${product.qty}</td>
                             <td>${product.category.name}</td>
                             <td>${product.brand.name}</td>
                             <td>${product.size.value}</td>
                             <td>${product.material.name}</td>
-                            <td>${product.status.id !== '1' ? "Active" : "Inactive"}</td>
+                            <td>${product.status.id === 1 ? "Active" : "Inactive"}</td>
                             <td class="text-center"><a href="single-product.html?id=${product.id}" title="View Product"><img src="product-images/${product.id}/image1.png" style="height: 50px;" alt="${product.title}"/></a></td>
                         </tr>`;
         productContainer.innerHTML += tableData;
@@ -59,6 +60,7 @@ function updateProductTableView(json) {
 
     let productCount = json.productCount;
 
+    let productsPerPage = 5;
     let pages = Math.ceil(productCount / productsPerPage);
 
     //Previous Button
@@ -69,7 +71,7 @@ function updateProductTableView(json) {
         paginationPrevBtnClone.addEventListener(
                 "click", (e) => {
             currentPage--;
-            searchProductTableData(currentPage * productsPerPage);
+            loadProductTableData(currentPage * productsPerPage);
             e.preventDefault();
         });
         paginationContainer.appendChild(paginationPrevBtnClone);
@@ -83,7 +85,7 @@ function updateProductTableView(json) {
         paginationMiddleBtnClone.addEventListener(
                 "click", (e) => {
             currentPage = i;
-            searchProductTableData(i * productsPerPage);
+            loadProductTableData(i * productsPerPage);
             e.preventDefault();
         });
 
@@ -103,7 +105,7 @@ function updateProductTableView(json) {
         paginationNextBtnClone.addEventListener(
                 "click", (e) => {
             currentPage++;
-            searchProductTableData(currentPage * productsPerPage);
+            loadProductTableData(currentPage * productsPerPage);
             e.preventDefault();
         });
         paginationContainer.appendChild(paginationNextBtnClone);
@@ -111,26 +113,13 @@ function updateProductTableView(json) {
 
 }
 
-function searchProductTableData(offset) {
 
-    fetch(`LoadProductTableData?offset=${offset}&limit=${productsPerPage}`)
-            .then(res => res.json())
-            .then(json => {
-                if (json.status) {
-                    updateProductTableView(json);
-                }
-            })
-            .catch(err => console.error("Error loading products:", err));
-
-}
-
-
-
-// Add Product
+// Add Product---
 async function loadProductData() {
 
     const response = await fetch("LoadProductData");
 
+    //Load Dropdown Lists
     if (response.ok) {
         const json = await response.json();
         if (json.status) {
@@ -139,16 +128,16 @@ async function loadProductData() {
             loadSelect("material", json.materialList, "name");
             loadSelect("size", json.sizeList, "value");
         } else {
-            notifyError("Something went wrong");
+            notifyError("Something went wrong!");
         }
     } else {
-        notifyError("Something went wrong");
+        notifyError("Something went wrong with loading Product Data!");
     }
 
 }
 
 function loadSelect(selectId, items, property) {
-
+    //Display Dropdown Lists
     const select = document.getElementById(selectId);
     items.forEach(item => {
         const option = document.createElement("option");
@@ -174,18 +163,6 @@ async function saveProduct() {
     const image2 = document.getElementById("img2").files[0];
     const image3 = document.getElementById("img3").files[0];
 
-    console.log(title);
-    console.log(brandId);
-    console.log(price);
-    console.log(qty);
-    console.log(categoryId);
-    console.log(materialId);
-    console.log(sizeId);
-    console.log(description);
-    console.log(image1);
-    console.log(image2);
-    console.log(image3);
-
     const form = new FormData();
     form.append("title", title);
     form.append("brandId", brandId);
@@ -207,9 +184,6 @@ async function saveProduct() {
     if (response.ok) {
         const json = await response.json();
         if (json.status) {
-            document.getElementById("prodMsgbox").classList.remove("visually-hidden");
-            document.getElementById("prodMessage").innerHTML = "New Product Added Successfully...";
-
             document.getElementById("title").value = "";
             document.getElementById("brand").value = 0;
             document.getElementById("price").value = "0.00";
@@ -221,15 +195,18 @@ async function saveProduct() {
             document.getElementById("img1").value = "";
             document.getElementById("img2").value = "";
             document.getElementById("img3").value = "";
+
+            notifySuccess("New Product Added Successfully");
+            loadProductTableData();
         } else {
-            if (json.message === "Please login") {
+            if (json.message === "login") {
                 window.location = "sign-in.html";
             } else {
                 notifyError(json.message);
             }
         }
     } else {
-        notifyError("Something went wrong");
+        notifyError("Something went wrong with Product Registration!");
     }
 
 }

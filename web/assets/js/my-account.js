@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
-async function getUserData() {
+async function getUserAndAddressData() {
 
     const response = await fetch("MyAccount");
 
@@ -16,19 +16,44 @@ async function getUserData() {
         document.getElementById("joinedDate").value = json.since;
         document.getElementById("currentPassword").value = json.password;
 
-        //Last updated User Address
         if (json.message !== "empty") {
-            const address = json.addressList[0];
-            document.getElementById("lineOne").value = address.line1;
-            document.getElementById("lineTwo").value = address.line2;
-            document.getElementById("postalCode").value = address.postal_code;
-            document.getElementById("citySelect").value = parseInt(address.city.id);
+
+            //Profile Tab (Last updated User Address)
+            const firstAddress = json.addressList[0];
+            document.getElementById("lineOne").value = firstAddress.line1;
+            document.getElementById("lineTwo").value = firstAddress.line2;
+            document.getElementById("postalCode").value = firstAddress.postal_code;
+            document.getElementById("citySelect").value = parseInt(firstAddress.city.id);
+
+            //Address Tab
+            const addressContainer = document.getElementById("address-container");
+            addressContainer.innerHTML = "";
+
+            json.addressList.forEach(address => {
+
+                let addressCardData = `<div class="address-card">
+                                            <p class="mb-1">${address.line1},</p>
+                                            <p class="mb-1">${address.line2},</p>
+                                            <p class="mb-1">${address.city.name}</p>
+                                            <p class="mb-3">${address.postal_code}</p>
+                                        </div>`;
+                addressContainer.innerHTML += addressCardData;
+
+            });
+
         } else {
+            //Profile Tab
             document.getElementById("lineOne").value = "";
             document.getElementById("lineTwo").value = "";
             document.getElementById("postalCode").value = "";
             document.getElementById("citySelect").value = "";
+
+            //Address Tab
+            document.getElementById("address-card").classList.add("visually-hidden");
+            document.getElementById("empty-address-view").classList.remove("visually-hidden");
         }
+
+
 
     }
 
@@ -93,7 +118,7 @@ async function saveUserChanges() {
         if (json.status) {
             if (json.message === "success") {
                 notifySuccess("Your Account successfully Updated")
-                getUserData();
+                getUserAndAddressData();
             } else {
                 notifyError(json.message);
             }

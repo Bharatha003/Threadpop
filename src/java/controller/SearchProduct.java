@@ -120,15 +120,6 @@ public class SearchProduct extends HttpServlet {
         if (maxPrice != null && maxPrice > 0) {
             c1.add(Restrictions.le("price", maxPrice));
         }
-        //        if (requestJsonObject.has("minPrice") || requestJsonObject.has("maxPrice")) {
-//
-//            if (minPrice == 0 && maxPrice == 0 && minPrice < maxPrice) {
-//                c1.add(Restrictions.ge("price", minPrice));
-//                c1.add(Restrictions.le("price", maxPrice));
-//            } else {
-//                responseObject.addProperty("message", "Enter price values correctly!");
-//            }
-//        }
 
         // Sort Search
         if (!sortValue.isEmpty()) {

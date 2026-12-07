@@ -39,7 +39,8 @@ import org.hibernate.criterion.Restrictions;
 @WebServlet(name = "SaveProduct", urlPatterns = {"/SaveProduct"})
 public class SaveProduct extends HttpServlet {
 
-    private static final int PENDING_STAUTUS_ID = 1;
+    //Inactive Status
+    private static final int PENDING_STAUTUS_ID = 2;
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -63,8 +64,9 @@ public class SaveProduct extends HttpServlet {
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
 
+        //Validations
         if (request.getSession().getAttribute("user") == null) {
-            responseObject.addProperty("message", "Please Sign In!");
+            responseObject.addProperty("message", "login");
 
         } else if (title.isEmpty()) {
             responseObject.addProperty("message", "Product title can not be empty!");
@@ -109,13 +111,13 @@ public class SaveProduct extends HttpServlet {
             responseObject.addProperty("message", "Product Description can not be empty!");
 
         } else if (part1.getSubmittedFileName() == null) {
-            responseObject.addProperty("message", "Product image one is required!");
+            responseObject.addProperty("message", "Product Image 1 is required!");
 
         } else if (part2.getSubmittedFileName() == null) {
-            responseObject.addProperty("message", "Product image two is required!");
+            responseObject.addProperty("message", "Product Image 2 is required!");
 
         } else if (part3.getSubmittedFileName() == null) {
-            responseObject.addProperty("message", "Product image three is required!");
+            responseObject.addProperty("message", "Product Image 3 is required!");
 
         } else {
 
@@ -153,14 +155,14 @@ public class SaveProduct extends HttpServlet {
                             c1.add(Restrictions.eq("email", user.getEmail()));
                             User u1 = (User) c1.uniqueResult();
                             p.setUser(u1);
-//                                    p.setCreated_at(new Date());
 
                             int id = (int) s.save(p);
                             s.beginTransaction().commit();
                             s.close();
 
 //                            String appPath = getServletContext().getRealPath("C:\\Users\\bhara\\Documents\\NetBeansProjects\\Threadpop\\web\\product-images"); // Full path of the Web Pages folder
-                            String appPath = getServletContext().getRealPath(""); // Full path of the Web Pages folder
+                            // Full path of the Web Pages folder
+                            String appPath = getServletContext().getRealPath("");
 
                             String newPath = appPath.replace("build" + File.separator + "web",
                                     "web" + File.separator + "product-images");
@@ -168,13 +170,13 @@ public class SaveProduct extends HttpServlet {
                             File productFolder = new File(newPath, String.valueOf(id));
                             productFolder.mkdir();
 
-                            File file1 = new File(productFolder, "image1.jpeg");
+                            File file1 = new File(productFolder, "image1.png");
                             Files.copy(part1.getInputStream(), file1.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                            File file2 = new File(productFolder, "image2.jpeg");
+                            File file2 = new File(productFolder, "image2.png");
                             Files.copy(part2.getInputStream(), file2.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                            File file3 = new File(productFolder, "image3.jpeg");
+                            File file3 = new File(productFolder, "image3.png");
                             Files.copy(part3.getInputStream(), file3.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
                             responseObject.addProperty("status", true);
