@@ -1,0 +1,572 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Dec 8, 2026, 12:13:58 PM
+    Author     : Bharatha
+*/
+
+:root {
+    --primary-yellow: #FFD700;
+    --dark-yellow: #FFC107;
+    --light-yellow: #FFF8DC;
+    --white: #FFFFFF;
+    --text-dark: #333333;
+    --light-gray: #f8f9fa;
+    --border-color: #e9ecef;
+    --navbar-pad: 8px;
+    --logo-h: 56px;
+    --header-h: calc(var(--logo-h) + var(--navbar-pad) * 2);
+}
+
+html {
+    scroll-padding-top: var(--header-h);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    padding-top: var(--header-h);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background-color: var(--white) !important;
+    box-shadow: 0 2px 15px rgba(255, 215, 0, 0.15);
+    padding: var(--navbar-pad) 0;
+}
+
+.navbar-brand {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-logo {
+    height: var(--logo-h);
+    width: auto;
+    max-width: 50vw;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* ---------- Buttons (same as the other pages) ---------- */
+.btn-custom {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    border: none;
+    color: var(--text-dark);
+    padding: 10px 24px;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn-custom:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    color: var(--text-dark);
+}
+
+.btn-outline-custom {
+    background: transparent;
+    border: 2px solid var(--text-dark);
+    color: var(--text-dark);
+    padding: 8px 22px;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+    color: var(--text-dark);
+    transform: translateY(-4px);
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--light-yellow);
+    background: var(--white);
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+    background: var(--light-yellow);
+    border-color: var(--primary-yellow);
+    transform: translateY(-2px);
+}
+
+.icon-btn.danger:hover {
+    background: #ffe3e3;
+    border-color: #e17055;
+    color: #d63031;
+}
+
+/* ---------- Layout ---------- */
+.admin-wrap {
+    padding: 2rem 0 4rem;
+}
+
+.admin-nav {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+}
+
+.admin-nav .nav-link {
+    border-radius: 10px;
+    margin-bottom: 0.4rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 12px 18px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.admin-nav .nav-link:hover {
+    background-color: var(--light-yellow);
+    border-color: var(--primary-yellow);
+}
+
+.admin-nav .nav-link.active {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    color: var(--text-dark);
+    border-color: var(--dark-yellow);
+}
+
+.admin-nav .nav-link i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.page-heading {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 4px solid;
+    border-image: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow)) 1;
+    display: inline-block;
+}
+
+.content-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 1.75rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.content-card h4 {
+    font-weight: bold;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--light-yellow);
+    padding-bottom: 0.5rem;
+}
+
+/* ---------- Dashboard ---------- */
+.stat-card {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    border-radius: 15px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.stat-number {
+    font-size: 1.7rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.low-stock {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.low-stock li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.low-stock li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- Toolbar / forms ---------- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.toolbar .search-box {
+    flex: 1 1 220px;
+    position: relative;
+}
+
+.toolbar .search-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.toolbar .search-box input {
+    padding-left: 44px;
+    border-radius: 50px;
+}
+
+.toolbar select {
+    width: auto;
+    border-radius: 50px;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 11px 15px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.size-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.size-picks label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.size-picks input {
+    position: absolute;
+    opacity: 0;
+}
+
+.size-picks span {
+    display: inline-block;
+    min-width: 46px;
+    text-align: center;
+    padding: 8px 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.size-picks input:checked + span {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    border-color: var(--primary-yellow);
+}
+
+.size-picks input:focus-visible + span {
+    outline: 3px solid rgba(255, 215, 0, 0.5);
+    outline-offset: 2px;
+}
+
+.file-upload {
+    border: 2px dashed var(--primary-yellow);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--light-yellow);
+}
+
+/* ---------- Tables ---------- */
+.table-custom {
+    background-color: var(--white);
+    border: 1px solid #EAECF0;
+    border-radius: 14px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 0;
+}
+
+.table-custom thead th {
+    background: linear-gradient(180deg, #FFFDF2, var(--primary-yellow));
+    color: #3b3200;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 10px;
+    border: none;
+    vertical-align: middle;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.table-custom tbody td {
+    color: #344054;
+    font-size: 0.9rem;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 1px solid #F2F4F7;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.table-custom tbody td:first-child {
+    color: #101828;
+    font-weight: 600;
+}
+
+.table-custom tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-custom tbody tr:hover td {
+    background-color: #FFFDF2;
+}
+
+.thumb {
+    border-radius: 8px;
+    background: linear-gradient(45deg, var(--light-yellow), var(--light-yellow));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    object-fit: cover;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+button.status-badge {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.status-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.status-pending {
+    background-color: #ffeaa7;
+    color: #e17055;
+}
+.status-processing {
+    background-color: #74b9ff;
+    color: #0984e3;
+}
+.status-shipped {
+    background-color: #a29bfe;
+    color: #6c5ce7;
+}
+.status-delivered {
+    background-color: #00b894;
+    color: #00a085;
+}
+.status-cancelled {
+    background-color: #fab1a0;
+    color: #d63031;
+}
+.status-active {
+    background-color: #00b894;
+    color: #ffffff;
+}
+.status-inactive {
+    background-color: #e17055;
+    color: #ffffff;
+}
+
+.stock-low {
+    color: #d63031;
+    font-weight: bold;
+}
+
+/* ---------- Pagination (same as My Account) ---------- */
+.simple-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+}
+
+.simple-pagination a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--light-yellow);
+    background-color: var(--white);
+    color: var(--text-dark);
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.simple-pagination a:hover {
+    background-color: var(--light-yellow);
+    border-color: var(--primary-yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.simple-pagination a.active {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    border-color: var(--primary-yellow);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.simple-pagination a.disabled {
+    border-color: #eee;
+    color: #ccc;
+    pointer-events: none;
+}
+
+/* ---------- Modals ---------- */
+.modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    border-radius: 15px 15px 0 0;
+    border-bottom: none;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+.detail-list dt {
+    font-weight: 600;
+}
+
+.detail-list dd {
+    margin-bottom: 0.75rem;
+}
+
+/* ---------- Tablet and below ---------- */
+@media (max-width: 991.98px) {
+    :root {
+        --logo-h: 48px;
+    }
+
+    .admin-wrap {
+        padding: 1.25rem 0 3rem;
+    }
+
+    /* menu becomes one swipeable row instead of a tall sticky column */
+    .admin-nav {
+        position: static;
+        padding: 0.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .admin-nav .nav {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.5rem;
+    }
+
+    .admin-nav .nav-item {
+        flex: 0 0 auto;
+    }
+
+    .admin-nav .nav-link {
+        margin-bottom: 0;
+        white-space: nowrap;
+        padding: 10px 16px;
+    }
+
+    .content-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    :root {
+        --logo-h: 40px;
+    }
+
+    .page-heading {
+        font-size: 1.5rem;
+    }
+
+    .toolbar select,
+    .toolbar .btn {
+        width: 100%;
+    }
+
+
+    .navbar .btn-outline-custom {
+        display: none;
+    }
+}

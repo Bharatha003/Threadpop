@@ -33,6 +33,8 @@
         <spellchecker-wordlist xmlns="http://www.netbeans.org/ns/spellchecker-wordlist/1">
             <word>CSS</word>
             <word>JS</word>
+            <word>Nimali</word>
+            <word>Perera</word>
             <word>SignIn</word>
             <word>SignUp</word>
         </spellchecker-wordlist>

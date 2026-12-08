@@ -28,7 +28,7 @@ async function signIn() {
         const json = await response.json();
         if (json.status) {
             if (json.message === "1") {
-                alert("Check your Email and enter your Veification Code again");
+                notifyInfo("Check your Email and enter your Veification Code again");
                 window.location = "verify-account.html";
             } else {
                 window.location = "index.html";

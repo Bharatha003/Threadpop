@@ -31,7 +31,7 @@ async function signUp() {
         const json = await response.json();
         if (json.status) {
             if (json.message === "success") {
-                alert("Successfully Registered. Please check your Email for Verification Code");
+                notifySuccess("Successfully Registered. Please check your Email for Verification Code");
                 window.location = "verify-account.html";
             } else {
                 notifyError(json.message);
