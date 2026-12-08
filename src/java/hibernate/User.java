@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package hibernate;
 
 import java.io.Serializable;
@@ -20,29 +19,32 @@ import javax.persistence.Table;
  */
 @Entity
 @Table(name = "user")
-public class User implements Serializable{
-    
+public class User implements Serializable {
+
     @Id
     @Column(name = "id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    
-    @Column(name = "first_name",length = 45,nullable = false)
+
+    @Column(name = "first_name", length = 45, nullable = false)
     private String first_name;
-    
-    @Column(name = "last_name",length = 45,nullable = false)
+
+    @Column(name = "last_name", length = 45, nullable = false)
     private String last_name;
-    
-    @Column(name = "email",length = 100,nullable = false)
+
+    @Column(name = "email", length = 100, nullable = false)
     private String email;
-    
-    @Column(name = "password",length = 20,nullable = false)
+
+    @Column(name = "mobile", length = 10, nullable = false)
+    private String mobile;
+
+    @Column(name = "password", length = 20, nullable = false)
     private String password;
-    
-    @Column(name = "verification",length = 10,nullable = false)
+
+    @Column(name = "verification", length = 10, nullable = false)
     private String verification;
-    
-    @Column(name = "created_at",nullable = false)
+
+    @Column(name = "created_at", nullable = false)
     private Date created_at;
 
     public User() {
@@ -80,6 +82,14 @@ public class User implements Serializable{
         this.email = email;
     }
 
+    public String getMobile() {
+        return mobile;
+    }
+
+    public void setMobile(String mobile) {
+        this.mobile = mobile;
+    }
+
     public String getPassword() {
         return password;
     }
@@ -103,5 +113,5 @@ public class User implements Serializable{
     public void setCreated_at(Date created_at) {
         this.created_at = created_at;
     }
-    
+
 }

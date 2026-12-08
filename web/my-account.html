@@ -179,13 +179,30 @@
                                             <!-- Last Name -->
                                         </div>
 
-                                        <!-- Joined Date -->
-                                        <div class="mb-3">
-                                            <label for="joinedDate" class="form-label">Joined Date</label>
-                                            <input type="text" class="form-control" id="joinedDate" value="" disabled>
-                                        </div>
-                                        <!-- Joined Date -->
+                                        <div class="row">
+                                            <!-- Joined Date -->
+                                            <div class="col-md-6 mb-3">
+                                                <label for="joinedDate" class="form-label">Joined Date</label>
+                                                <input type="text" class="form-control" id="joinedDate" value="" disabled>
+                                            </div>
+                                            <!-- Joined Date -->
 
+                                            <!-- Mobile -->
+                                            <div class="col-md-6 mb-3">
+                                                <label for="mobile" class="form-label">Mobile</label>
+                                                <input type="tel" class="form-control" id="mobile" name="mobile" autocomplete="tel"
+                                                       pattern="[0-9+ ]{9,15}" required>
+                                            </div>
+                                            <!-- Mobile -->
+                                        </div>
+                                        
+                                        <!-- Email -->
+                                        <div class="mb-3">
+                                            <label class="form-label" for="email">Email</label>
+                                            <input type="email" class="form-control" id="email" name="email" autocomplete="email"
+                                                   required>
+                                        </div>
+                                        <!-- Email -->
                                         <h4><i class="fas fa-home"></i> Add New Address</h4>
 
                                         <!-- Address -->

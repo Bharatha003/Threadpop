@@ -11,7 +11,6 @@ import hibernate.City;
 import hibernate.HibernateUtil;
 import hibernate.User;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
 import java.util.List;
 import javax.servlet.ServletException;
@@ -45,6 +44,8 @@ public class MyAccount extends HttpServlet {
             JsonObject responseObject = new JsonObject();
             responseObject.addProperty("firstName", user.getFirst_name());
             responseObject.addProperty("lastName", user.getLast_name());
+            responseObject.addProperty("mobile", user.getMobile());
+            responseObject.addProperty("email", user.getEmail());
             responseObject.addProperty("password", user.getPassword());
 
             String since = new SimpleDateFormat("yyyy-MM-dd").format(user.getCreated_at());
@@ -73,7 +74,6 @@ public class MyAccount extends HttpServlet {
 
     }
 
-    
     // Save or Update User Details
     @Override
     protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -83,6 +83,8 @@ public class MyAccount extends HttpServlet {
 
         String firstName = userData.get("firstName").getAsString();
         String lastName = userData.get("lastName").getAsString();
+        String email = userData.get("email").getAsString();
+        String mobile = userData.get("mobile").getAsString();
         String lineOne = userData.get("lineOne").getAsString();
         String lineTwo = userData.get("lineTwo").getAsString();
         String postalCode = userData.get("postalCode").getAsString();
@@ -99,6 +101,12 @@ public class MyAccount extends HttpServlet {
             responseObject.addProperty("message", "Please enter your First Name!");
         } else if (lastName.isEmpty()) {
             responseObject.addProperty("message", "Please enter your Last Name!");
+        } else if (email.isEmpty()) {
+            responseObject.addProperty("message", "Please enter your Email!");
+        } else if (mobile.isEmpty()) {
+            responseObject.addProperty("message", "Please enter your Mobile Number!");
+        } else if (!Util.isMobileValid(mobile)) {
+            responseObject.addProperty("message", "Please enter Valid Mobile Number!");
         } else if (lineOne.isEmpty()) {
             responseObject.addProperty("message", "Please enter your Address Line 1 !");
         } else if (lineTwo.isEmpty()) {
@@ -135,6 +143,8 @@ public class MyAccount extends HttpServlet {
                     User u1 = (User) c.list().get(0);
                     u1.setFirst_name(firstName);
                     u1.setLast_name(lastName);
+                    u1.setEmail(email);
+                    u1.setMobile(mobile);
 
                     if (!confirmPassword.isEmpty()) {
                         u1.setPassword(confirmPassword);

@@ -14,6 +14,8 @@ async function getUserAndAddressData() {
         document.getElementById("firstName").value = json.firstName;
         document.getElementById("lastName").value = json.lastName;
         document.getElementById("joinedDate").value = json.since;
+        document.getElementById("mobile").value = json.mobile;
+        document.getElementById("email").value = json.email;
         document.getElementById("currentPassword").value = json.password;
 
         if (json.message !== "empty") {
@@ -83,6 +85,8 @@ async function saveUserChanges() {
 
     const firstName = document.getElementById("firstName").value;
     const lastName = document.getElementById("lastName").value;
+    const mobile = document.getElementById("mobile").value;
+    const email = document.getElementById("email").value;
     const lineOne = document.getElementById("lineOne").value;
     const lineTwo = document.getElementById("lineTwo").value;
     const postalCode = document.getElementById("postalCode").value;
@@ -94,6 +98,8 @@ async function saveUserChanges() {
     const userDataObject = {
         firstName: firstName,
         lastName: lastName,
+        mobile: mobile,
+        email: email,
         lineOne: lineOne,
         lineTwo: lineTwo,
         postalCode: postalCode,
