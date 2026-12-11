@@ -1,1 +1,7 @@
 /dist/
+/build/
+/nbproject/private/
+
+# Secrets
+hibernate.cfg.xml
+config.properties
