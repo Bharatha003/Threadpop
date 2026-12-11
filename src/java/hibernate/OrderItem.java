@@ -43,7 +43,7 @@ public class OrderItem implements Serializable{
     private DeliveryType deliveryType;
     
     @ManyToOne
-    @JoinColumn(name = "order_id")
+    @JoinColumn(name = "orders_id")
     private Orders order;
     
     @ManyToOne
