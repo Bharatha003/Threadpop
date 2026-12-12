@@ -3,11 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
-function indexOnloadFunctions() {
-    checkSessionCart();
-    loadHomeData();
-}
-
 async function checkSessionCart() {
 
     const response = await fetch("CheckSessionCart");
@@ -15,6 +10,8 @@ async function checkSessionCart() {
     if (!response.ok) {
         notifyError("Something went wrong, Try again shortly!");
     }
+
+    loadHomeData();
 
 }
 

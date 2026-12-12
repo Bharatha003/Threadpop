@@ -39,30 +39,34 @@ public class LoadCartItems extends HttpServlet {
         User user = (User) request.getSession().getAttribute("user");
 
         if (user != null) {
+
             // Load from DB
             SessionFactory sf = HibernateUtil.getSessionFactory();
             Session s = sf.openSession();
 
             Criteria c = s.createCriteria(Cart.class);
             c.add(Restrictions.eq("user", user));
+            try {
+                List<Cart> cartList = c.list();
 
-            List<Cart> cartList = c.list();
+                if (cartList.isEmpty()) {
+                    responseObject.addProperty("message", "empty");
+                } else {
+                    for (Cart cart : cartList) {
+                        cart.getProduct().setUser(null);
+                        cart.setUser(null);
+                    }
 
-            if (cartList.isEmpty()) {
-                responseObject.addProperty("message", "empty");
-            } else {
-                for (Cart cart : cartList) {
-                    cart.getProduct().setUser(null);
-                    cart.setUser(null);
+                    responseObject.addProperty("status", true);
+                    responseObject.add("cartList", gson.toJsonTree(cartList));
                 }
-
-                responseObject.addProperty("status", true);
-                responseObject.addProperty("message", "Cart items successfully loaded");
-                responseObject.add("cartList", gson.toJsonTree(cartList));
+            } catch (Exception e) {
+                e.printStackTrace();
+                responseObject.addProperty("message", "Cart loading failed!");
+            } finally {
+                s.close();
             }
-
-            s.close();
-
+            
         } else {
             // Load from Session Cart
             ArrayList<Cart> sessionCart = (ArrayList<Cart>) request.getSession().getAttribute("sessionCart");
@@ -91,7 +95,7 @@ public class LoadCartItems extends HttpServlet {
         response.setContentType("application/json");
         String toJson = gson.toJson(responseObject);
         response.getWriter().write(toJson);
-        
+
     }
 
 }

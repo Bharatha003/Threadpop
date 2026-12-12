@@ -41,8 +41,8 @@ public class RemoveAllFromCart extends HttpServlet {
 
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
-        Transaction tr = s.beginTransaction();
-
+        Transaction tr = s.beginTransaction();            
+        
         User user = (User) request.getSession().getAttribute("user");
 
         if (user != null) {
@@ -91,10 +91,10 @@ public class RemoveAllFromCart extends HttpServlet {
 
         }
 
+        s.close();
         response.setContentType("application/json");
         String toJson = gson.toJson(responseObject);
         response.getWriter().write(toJson);
-        s.close();
 
     }
 

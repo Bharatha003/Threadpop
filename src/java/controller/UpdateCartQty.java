@@ -12,6 +12,7 @@ import hibernate.Product;
 import hibernate.User;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -23,6 +24,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 
 /**
@@ -48,6 +50,8 @@ public class UpdateCartQty extends HttpServlet {
             responseObject.addProperty("message", "Invalid cart Quantity!");
         } else {
 
+            int updatedQty = Integer.parseInt(crtQty);
+
             SessionFactory sf = HibernateUtil.getSessionFactory();
             Session s = sf.openSession();
             Transaction tr = s.beginTransaction();
@@ -64,22 +68,22 @@ public class UpdateCartQty extends HttpServlet {
                     Criteria c = s.createCriteria(Cart.class);
                     c.add(Restrictions.eq("user", user));
                     c.add(Restrictions.eq("product", product));
+                    c.addOrder(Order.desc("id"));
+                    List<Cart> cartList = c.list();
 
-                    if (c.list().isEmpty()) {
+                    if (cartList.isEmpty()) {
                         responseObject.addProperty("message", "There is no product like this in your Cart!");
                     } else {
 
-                        Cart cart = (Cart) c.uniqueResult();
-                        int updatedQty = Integer.parseInt(crtQty);
-
                         if (updatedQty <= product.getQty()) {
+                            Cart cart = cartList.get(0);
                             cart.setQty(updatedQty);
                             s.update(cart);
-                            tr.commit();
+
                             responseObject.addProperty("status", true);
                             responseObject.addProperty("message", "success");
                         } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
+                            responseObject.addProperty("message", "Insufficient Product Quantity!");
                         }
 
                     }
@@ -105,15 +109,13 @@ public class UpdateCartQty extends HttpServlet {
 
                         if (foundedCart != null) {
 
-                            int updatedQty = Integer.parseInt(crtQty);
-
                             if (updatedQty <= product.getQty()) {
                                 foundedCart.setQty(updatedQty);
                                 foundedCart.setUser(null);
                                 responseObject.addProperty("status", true);
                                 responseObject.addProperty("message", "success");
                             } else {
-                                responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
+                                responseObject.addProperty("message", "Insufficient Product Quantity!");
                             }
 
                         } else {
@@ -125,6 +127,7 @@ public class UpdateCartQty extends HttpServlet {
                 }
             }
 
+            tr.commit();
             s.close();
 
         }

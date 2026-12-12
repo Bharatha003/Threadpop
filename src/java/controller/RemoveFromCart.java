@@ -48,8 +48,8 @@ public class RemoveFromCart extends HttpServlet {
 
             SessionFactory sf = HibernateUtil.getSessionFactory();
             Session s = sf.openSession();
-            Transaction tr = s.beginTransaction();
-
+            Transaction tr = s.beginTransaction();                
+            
             Product product = (Product) s.get(Product.class, Integer.valueOf(prId));
 
             if (product == null) {
@@ -78,6 +78,7 @@ public class RemoveFromCart extends HttpServlet {
 
                     } else {
                         responseObject.addProperty("message", "There is no product like this in your Cart!");
+                        responseObject.addProperty("message", "user=" + user + ", prId=" + prId);
                     }
 
                 } else {

@@ -52,119 +52,125 @@ public class AddToCart extends HttpServlet {
             Session s = sf.openSession();
             Transaction tr = s.beginTransaction();
 
-            Product product = (Product) s.get(Product.class, Integer.valueOf(prId));
+            try {
 
-            if (product == null) {
-                responseObject.addProperty("message", "Product not found!");
-            } else {
-                User user = (User) request.getSession().getAttribute("user");
+                Product product = (Product) s.get(Product.class, Integer.valueOf(prId));
 
-                if (user != null) {
-                    // Logged User
-                    Criteria c1 = s.createCriteria(Cart.class);
-                    c1.add(Restrictions.eq("user", user));
-                    c1.add(Restrictions.eq("product", product));
-
-                    if (c1.list().isEmpty()) {
-                        // Cart add
-                        if (Integer.parseInt(qty) <= product.getQty()) {
-                            Cart cart = new Cart();
-                            cart.setQty(Integer.parseInt(qty));
-                            cart.setUser(user);
-                            cart.setProduct(product);
-
-                            s.save(cart);
-                            tr.commit();
-                            responseObject.addProperty("status", true);
-                            responseObject.addProperty("message", "Product added to Cart Successfully");
-                        } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
-                        }
-
-                    } else {
-                        // Cart update
-                        Cart cart = (Cart) c1.uniqueResult();
-                        int newQty = cart.getQty() + Integer.parseInt(qty);
-
-                        if (newQty <= product.getQty()) {
-                            cart.setQty(newQty);
-                            s.update(cart);
-                            tr.commit();
-                            responseObject.addProperty("status", true);
-                            responseObject.addProperty("message", "Product Cart Successfully Updated");
-                        } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
-                        }
-
-                    }
-
+                if (product == null) {
+                    responseObject.addProperty("message", "Product not found!");
                 } else {
-                    // Guest User
-                    HttpSession ses = request.getSession();
+                    User user = (User) request.getSession().getAttribute("user");
 
-                    if (ses.getAttribute("sessionCart") == null) {
-                        // Do not have Session Cart
-                        if (Integer.parseInt(qty) <= product.getQty()) {
-                            ArrayList<Cart> sessCarts = new ArrayList<>();
-                            Cart cart = new Cart();
-                            cart.setQty(Integer.parseInt(qty));
-                            cart.setUser(null);
-                            cart.setProduct(product);
-                            sessCarts.add(cart);
-                            ses.setAttribute("sessionCart", sessCarts);
-                            responseObject.addProperty("status", true);
-                            responseObject.addProperty("message", "Product added to Cart Successfully");
-                        } else {
-                            responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
-                        }
+                    if (user != null) {
+                        // Logged User
+                        Criteria c1 = s.createCriteria(Cart.class);
+                        c1.add(Restrictions.eq("user", user));
+                        c1.add(Restrictions.eq("product", product));
 
-                    } else {
-                        // Session Cart have
-                        ArrayList<Cart> sessionList = (ArrayList<Cart>) ses.getAttribute("sessionCart");
-                        Cart foundedCart = null;
+                        if (c1.list().isEmpty()) {
+                            // Cart add
+                            if (Integer.parseInt(qty) <= product.getQty()) {
+                                Cart cart = new Cart();
+                                cart.setQty(Integer.parseInt(qty));
+                                cart.setUser(user);
+                                cart.setProduct(product);
 
-                        for (Cart cart : sessionList) {
-                            if (cart.getProduct().getId() == product.getId()) {
-                                foundedCart = cart;
-                                break;
+                                s.save(cart);
+                                responseObject.addProperty("status", true);
+                                responseObject.addProperty("message", "Product added to Cart Successfully");
+                            } else {
+                                responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
                             }
-                        }
 
-                        if (foundedCart != null) {
+                        } else {
                             // Cart update
-                            int newQty = foundedCart.getQty() + Integer.parseInt(qty);
+                            Cart cart = (Cart) c1.uniqueResult();
+                            int newQty = cart.getQty() + Integer.parseInt(qty);
 
                             if (newQty <= product.getQty()) {
-                                foundedCart.setUser(null);
-                                foundedCart.setQty(newQty);
+                                cart.setQty(newQty);
+                                s.update(cart);
                                 responseObject.addProperty("status", true);
                                 responseObject.addProperty("message", "Product Cart Successfully Updated");
                             } else {
                                 responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
                             }
 
-                        } else {
-                            // Cart add
+                        }
+
+                    } else {
+                        // Guest User
+                        HttpSession ses = request.getSession();
+
+                        if (ses.getAttribute("sessionCart") == null) {
+                            // Do not have Session Cart
                             if (Integer.parseInt(qty) <= product.getQty()) {
-                                foundedCart = new Cart();
-                                foundedCart.setQty(Integer.parseInt(qty));
-                                foundedCart.setUser(null);
-                                foundedCart.setProduct(product);
-                                sessionList.add(foundedCart);
+                                ArrayList<Cart> sessCarts = new ArrayList<>();
+                                Cart cart = new Cart();
+                                cart.setQty(Integer.parseInt(qty));
+                                cart.setUser(null);
+                                cart.setProduct(product);
+                                sessCarts.add(cart);
+                                ses.setAttribute("sessionCart", sessCarts);
                                 responseObject.addProperty("status", true);
                                 responseObject.addProperty("message", "Product added to Cart Successfully");
                             } else {
-                                responseObject.addProperty("message", "Insufficient Prodcut quantity!");
+                                responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
+                            }
+
+                        } else {
+                            // Session Cart have
+                            ArrayList<Cart> sessionList = (ArrayList<Cart>) ses.getAttribute("sessionCart");
+                            Cart foundedCart = null;
+
+                            for (Cart cart : sessionList) {
+                                if (cart.getProduct().getId() == product.getId()) {
+                                    foundedCart = cart;
+                                    break;
+                                }
+                            }
+
+                            if (foundedCart != null) {
+                                // Cart update
+                                int newQty = foundedCart.getQty() + Integer.parseInt(qty);
+
+                                if (newQty <= product.getQty()) {
+                                    foundedCart.setUser(null);
+                                    foundedCart.setQty(newQty);
+                                    responseObject.addProperty("status", true);
+                                    responseObject.addProperty("message", "Product Cart Successfully Updated");
+                                } else {
+                                    responseObject.addProperty("message", "Insufficient Prodcut Quantity!");
+                                }
+
+                            } else {
+                                // Cart add
+                                if (Integer.parseInt(qty) <= product.getQty()) {
+                                    foundedCart = new Cart();
+                                    foundedCart.setQty(Integer.parseInt(qty));
+                                    foundedCart.setUser(null);
+                                    foundedCart.setProduct(product);
+                                    sessionList.add(foundedCart);
+                                    responseObject.addProperty("status", true);
+                                    responseObject.addProperty("message", "Product added to Cart Successfully");
+                                } else {
+                                    responseObject.addProperty("message", "Insufficient Prodcut quantity!");
+                                }
+
                             }
 
                         }
 
                     }
-
                 }
+                tr.commit();
+            } catch (Exception e) {
+                tr.rollback();
+                e.printStackTrace();
+                responseObject.addProperty("message", "Add to cart failed!");
+            } finally {
+                s.close();
             }
-
-            s.close();
 
         }
 

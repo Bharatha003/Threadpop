@@ -14,7 +14,7 @@ async function loadOrdersCardsData(firstResult) {
             updateOrderCardsView(json);
         } else {
             if (json.message === "empty") {
-                document.getElementById("product-table").classList.add("visually-hidden");
+                document.getElementById("order-container").classList.add("visually-hidden");
                 document.getElementById("ot-pagination-container").classList.add("visually-hidden");
                 document.getElementById("empty-order-view").classList.remove("visually-hidden");
             } else {

@@ -51,8 +51,13 @@ public class CheckSessionCart extends HttpServlet {
                     c.add(Restrictions.eq("product", sesCart.getProduct()));
 
                     if (c.list().isEmpty()) {
-                        sesCart.setUser(user);
-                        s.save(sesCart);
+                        Cart newCart = new Cart();
+                        newCart.setUser(user);
+                        newCart.setProduct(product);
+                        newCart.setQty(sesCart.getQty());
+                        s.save(newCart);
+//                        sesCart.setUser(user);
+//                        s.save(sesCart);
                     } else {
                         Cart dbCart = (Cart) c.uniqueResult();
                         int newQty = sesCart.getQty() + dbCart.getQty();

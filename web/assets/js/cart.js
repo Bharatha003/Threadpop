@@ -4,13 +4,14 @@
  */
 
 async function  cartOnLoadFunctions() {
-    
+
     const response = await fetch("CheckSessionCart");
-    loadCartItems();
 
     if (!response.ok) {
         notifyError("Something went wrong, Try again shortly!");
     }
+    
+    loadCartItems();
 
 }
 
@@ -26,6 +27,9 @@ async function loadCartItems() {
         const json = await response.json();
 
         if (json.status) {
+
+            document.getElementById("cart-view").classList.remove("visually-hidden");
+            document.getElementById("empty-cart-view").classList.add("visually-hidden");
 
             // Item Card
             let total = 0;

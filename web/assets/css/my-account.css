@@ -767,3 +767,205 @@ body {
     color: var(--primary-yellow);
     transform: translateY(-3px);
 }
+
+/* ===== Order Cards ===== */
+.order-card {
+    background-color: var(--white);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.order-card:hover {
+    border-color: var(--primary-yellow);
+    transform: translateY(-2px);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+}
+
+.order-card-id {
+    font-weight: 700;
+    color: var(--dark-yellow);
+    margin: 0 0 4px;
+    word-break: break-all;
+}
+
+.order-card-date {
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.order-card-date i {
+    color: var(--primary-yellow);
+    margin-right: 6px;
+}
+
+/* Status badge */
+.order-status {
+    padding: 5px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--text-dark);
+    color: var(--text-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Items table */
+.order-items-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.order-items-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+/* thead + tbody okkoma center (Bootstrap text-center / text-end override) */
+.order-items-table th,
+.order-items-table td {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* column widths: header ekai body ekai ekama line ekata */
+.order-items-table th:nth-child(1),
+.order-items-table td:nth-child(1) {
+    width: 40%;
+    word-break: break-word;
+}
+
+.order-items-table th:nth-child(2),
+.order-items-table td:nth-child(2) {
+    width: 15%;
+}
+
+.order-items-table th:nth-child(3),
+.order-items-table td:nth-child(3) {
+    width: 25%;
+}
+
+.order-items-table th:nth-child(4),
+.order-items-table td:nth-child(4) {
+    width: 20%;
+}
+
+.order-items-table thead th {
+    background: linear-gradient(180deg, #FFFDF2, var(--primary-yellow));
+    color: #3b3200;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 1px solid #F2F4F7;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.order-items-table tbody td {
+    color: #344054;
+    font-size: 0.9rem;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 1px solid #F2F4F7;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.order-items-table tbody td:first-child {
+    color: #101828;
+    font-weight: 600;
+}
+
+.order-items-table tbody tr:hover td {
+    background-color: #FFFCF0;
+}
+
+.order-items-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid #EAECF0;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 4px 12px rgba(16, 24, 40, 0.04);
+}
+
+.table-otitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    word-break: break-word;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0;
+}
+
+.btn-item-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-item-view:hover {
+    transform: scale(1.1);
+    color: var(--text-dark);
+}
+
+/* Footer totals */
+.order-card-footer {
+    text-align: right;
+    margin-top: 1rem;
+}
+
+.order-delivery {
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+.order-net-total {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.order-net-total span {
+    color: var(--dark-yellow);
+}
+
+@media (max-width: 575.98px) {
+    .order-card {
+        padding: 1.1rem;
+    }
+    .order-card-header {
+        flex-direction: column;
+    }
+    .order-net-total {
+        font-size: 1.2rem;
+    }
+}
