@@ -28,7 +28,7 @@ async function loadHomeData() {
             notifyError("Something went wrong!");
         }
     } else {
-        notifyError("Something went wrong with Products loading!")
+        notifyError("Something went wrong with Products loading!");
     }
 
 }

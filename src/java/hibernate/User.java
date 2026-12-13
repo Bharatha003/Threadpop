@@ -11,6 +11,8 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 /**
@@ -46,6 +48,14 @@ public class User implements Serializable {
 
     @Column(name = "created_at", nullable = false)
     private Date created_at;
+
+    @ManyToOne
+    @JoinColumn(name = "user_type_id")
+    private UserType user_type;
+
+    @ManyToOne
+    @JoinColumn(name = "status_id")
+    private Status status;
 
     public User() {
     }
@@ -112,6 +122,22 @@ public class User implements Serializable {
 
     public void setCreated_at(Date created_at) {
         this.created_at = created_at;
+    }
+
+    public UserType getUser_type() {
+        return user_type;
+    }
+
+    public void setUser_type(UserType user_type) {
+        this.user_type = user_type;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
     }
 
 }

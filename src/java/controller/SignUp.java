@@ -7,7 +7,9 @@ package controller;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import hibernate.HibernateUtil;
+import hibernate.Status;
 import hibernate.User;
+import hibernate.UserType;
 import java.io.IOException;
 import java.util.Date;
 import javax.servlet.ServletException;
@@ -29,6 +31,9 @@ import org.hibernate.criterion.Restrictions;
  */
 @WebServlet(name = "SignUp", urlPatterns = {"/SignUp"})
 public class SignUp extends HttpServlet {
+
+    private static final int USER_TYPE_USER = 1;
+    private static final int STATUS_ACTIVE = 1;
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -61,6 +66,9 @@ public class SignUp extends HttpServlet {
             SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
             Session s = sessionFactory.openSession();
 
+            UserType userType = (UserType) s.get(UserType.class, SignUp.USER_TYPE_USER);
+            Status status = (Status) s.get(Status.class, SignUp.STATUS_ACTIVE);
+
             Criteria criteria = s.createCriteria(User.class);
 
             criteria.add(Restrictions.eq("email", email));
@@ -76,7 +84,11 @@ public class SignUp extends HttpServlet {
 
                 final String verificationCode = Util.generateCode();
                 u1.setVerification(verificationCode);
+
                 u1.setCreated_at(new Date());
+                u1.setUser_type(userType);
+                u1.setStatus(status);
+
                 s.save(u1);
                 s.beginTransaction().commit();
 

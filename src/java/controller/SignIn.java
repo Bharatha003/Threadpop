@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package controller;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import hibernate.HibernateUtil;
 import hibernate.User;
+import hibernate.UserType;
 import java.io.IOException;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -27,8 +27,10 @@ import org.hibernate.criterion.Restrictions;
  *
  * @author Bharatha
  */
-@WebServlet(name="SignIn", urlPatterns={"/SignIn"})
+@WebServlet(name = "SignIn", urlPatterns = {"/SignIn"})
 public class SignIn extends HttpServlet {
+
+    private static final int USER_TYPE_ADMIN = 2;
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -64,23 +66,33 @@ public class SignIn extends HttpServlet {
             if (c.list().isEmpty()) {
                 responseObject.addProperty("message", "Invalid Email or Password!");
             } else {
-                
+
                 User u = (User) c.list().get(0);
                 HttpSession ses = request.getSession();
                 responseObject.addProperty("status", true);
 
-                if (!u.getVerification().equals("Verified")) { 
+                UserType userType = (UserType) s.get(UserType.class, SignIn.USER_TYPE_ADMIN);
+
+                // Check Verified
+                if (!u.getVerification().equals("Verified")) {
                     ses.setAttribute("email", email);
                     responseObject.addProperty("message", "1");
-                } else { 
-                    ses.setAttribute("user", u);
-                    responseObject.addProperty("message", "2");
+                } else {
+                    if (u.getUser_type() == userType) {
+                        // Admin
+                        ses.setAttribute("user", u);
+                        responseObject.addProperty("message", "3");
+                    } else {
+                        // User
+                        ses.setAttribute("user", u);
+                        responseObject.addProperty("message", "2");
+                    }
                 }
-                
+
             }
             s.close();
         }
-        
+
         String toJson = gson.toJson(responseObject);
         response.setContentType("application/json");
         response.getWriter().write(toJson);
@@ -104,5 +116,5 @@ public class SignIn extends HttpServlet {
         response.getWriter().write(toJson);
 
     }
-    
+
 }

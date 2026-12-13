@@ -5,13 +5,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>THREADPOP | Admin</title>
+        <link href="assets/images/LogoWhite.png" rel="icon" />
+        <!-- Bootstrap CSS -->
         <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
         <link href="assets/css/notification.css" rel="stylesheet">
         <link href="assets/css/admin.css" rel="stylesheet">
     </head>
 
-    <body>
+    <body onload="adminOnLoadFunctions();">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -24,7 +26,6 @@
                     <img src="assets/images/Logo.svg" class="navbar-logo" alt="THREADPOP">
                 </a>
                 <div class="d-flex gap-2">
-                    <a href="index.html" class="btn btn-outline-custom"><i class="fas fa-store me-1"></i> View store</a>
                     <a href="#" class="btn btn-custom"><i class="fas fa-sign-out-alt me-1"></i> Log out</a>
                 </div>
             </div>
@@ -60,65 +61,74 @@
                                 <div class="col-sm-6 col-xl-3">
                                     <div class="stat-card">
                                         <div class="stat-icon"><i class="fas fa-coins"></i></div>
-                                        <div><div class="stat-number" id="statSales">LKR 0.00</div><div class="stat-label">Total sales</div></div>
+                                        <div>
+                                            <div class="stat-number" id="dash-total">LKR 0.00</div>
+                                            <div class="stat-label">Total sales</div>
+
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-xl-3">
                                     <div class="stat-card">
                                         <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
-                                        <div><div class="stat-number" id="statOrders">0</div><div class="stat-label">Orders</div></div>
+                                        <div>
+                                            <div class="stat-number" id="dash-orders">0</div>
+                                            <div class="stat-label">Orders</div>
+
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-xl-3">
                                     <div class="stat-card">
                                         <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
-                                        <div><div class="stat-number" id="statProducts">0</div><div class="stat-label">Products</div></div>
+                                        <div>
+                                            <div class="stat-number" id="dash-products">0</div>
+                                            <div class="stat-label">Products</div>
+
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-xl-3">
                                     <div class="stat-card">
                                         <div class="stat-icon"><i class="fas fa-users"></i></div>
-                                        <div><div class="stat-number" id="statCustomers">0</div><div class="stat-label">Users</div></div>
+                                        <div>
+                                            <div class="stat-number" id="dash-users">0</div>
+                                            <div class="stat-label">Users</div>
+
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Status Cards -->
 
-                            <div class="row g-4">
-                                <!-- Recent Orders -->
-                                <div class="col-xl-8">
-                                    <div class="content-card">
-                                        <h4>Recent orders</h4>
-                                        <div class="table-responsive">
-                                            <table class="table table-custom">
-                                                <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
-                                                <tbody>
-                                                    <tr><td>#1042</td><td>Nimali Perera</td><td>2026-11-30</td><td>LKR 8,500</td><td><span class="status-badge status-pending">Pending</span></td></tr>
-                                                    <tr><td>#1041</td><td>Kasun Silva</td><td>2026-11-30</td><td>LKR 12,200</td><td><span class="status-badge status-processing">Processing</span></td></tr>
-                                                    <tr><td>#1040</td><td>Ayesha Fernando</td><td>2026-11-29</td><td>LKR 5,400</td><td><span class="status-badge status-shipped">Shipped</span></td></tr>
-                                                    <tr><td>#1039</td><td>Ruwan Jayasuriya</td><td>2026-11-28</td><td>LKR 21,000</td><td><span class="status-badge status-delivered">Delivered</span></td></tr>
-                                                    <tr><td>#1038</td><td>Dilini Rathnayake</td><td>2026-11-28</td><td>LKR 3,900</td><td><span class="status-badge status-cancelled">Cancelled</span></td></tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Recent Orders -->
+                            <!-- Low Stock products -->
+                            <div class="col-12">
+                                <div class="content-card">
 
-                                <!-- Low Stock products -->
-                                <div class="col-xl-4">
-                                    <div class="content-card">
-                                        <h4>Low stock</h4>
-                                        <ul class="low-stock">
-                                            <li><span>Classic T-Shirt (M)</span><span class="stock-low">3 left</span></li>
-                                            <li><span>Denim Jacket (L)</span><span class="stock-low">5 left</span></li>
-                                            <li><span>Running Shoes (42)</span><span class="stock-low">6 left</span></li>
-                                            <li><span>Linen Shirt (S)</span><span class="stock-low">8 left</span></li>
-                                        </ul>
+                                    <h4>Low Stock Products</h4>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-custom">
+                                            <thead>
+                                                <tr>
+                                                    <th>Id</th>
+                                                    <th>Name</th>
+                                                    <th>Quantity</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="dash-low-stock-container">
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td><div class="table-title" title="Classic T-Shirt">Classic T-Shirt</div></td>
+                                                    <td>0</td>    
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
+
                                 </div>
-                                <!-- Low Stock products -->
                             </div>
+                            <!-- Low Stock products -->
                         </div>
 
                         <!-- Products Management -->
@@ -332,6 +342,7 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
         <script src="assets/js/notification.js"></script>
+        <script src="assets/js/admin.js"></script>
     </body>
 
 </html>

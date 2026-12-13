@@ -30,6 +30,8 @@ async function signIn() {
             if (json.message === "1") {
                 notifyInfo("Check your Email and enter your Veification Code again");
                 window.location = "verify-account.html";
+            } else if (json.message === "3") {
+                window.location = "admin.html";
             } else {
                 window.location = "index.html";
             }
