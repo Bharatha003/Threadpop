@@ -13,7 +13,7 @@
         <link href="assets/css/admin.css" rel="stylesheet">
     </head>
 
-    <body onload="adminOnLoadFunctions();">
+    <body onload="loadDashboardData(); loadAdminProductTableData(0);">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -134,15 +134,29 @@
                         <!-- Products Management -->
                         <div class="tab-pane fade" id="tab-products" role="tabpanel">
                             <h2 class="page-heading">Products Management</h2>
+
                             <div class="content-card">
                                 <!-- Search Bar -->
                                 <div class="toolbar">
-                                    <div class="search-box"><i class="fas fa-search"></i><input type="text" class="form-control" placeholder="Search products" aria-label="Search products"></div>
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i><input type="text" id="admin-product-text" onkeyup="loadAdminProductTableData(0);" 
+                                                                            class="form-control" placeholder="Search products" aria-label="Search products">
+                                    </div>
+
+                                    <select class="form-select" id="admin-product-sort" onchange="loadAdminProductTableData(0);" aria-label="Filter products">
+                                        <option>All</option>
+                                        <option>Active Products Only</option>
+                                        <option>Inactive Products Only</option>
+                                        <option>Quantity: Low to High</option>
+                                        <option>Quantity: High to Low</option>
+                                        <option>Price: Low to High</option>
+                                        <option>Price: High to Low</option>
+                                    </select>
                                 </div>
                                 <!-- Search Bar -->
 
-                                <!-- Products Details -->
-                                <div class="table-responsive">
+                                <!-- Products Table -->
+                                <div class="table-responsive" id="admin-product-table">
                                     <table class="table table-custom">
                                         <thead>
                                             <tr>
@@ -156,7 +170,7 @@
                                                 <th>Product Image</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="admin-product-container">
                                             <tr>
                                                 <td>1</td>
                                                 <td>Classic T-Shirt</td>
@@ -180,17 +194,25 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <!-- Products Details -->
+                                <!-- Products Table -->
 
                                 <!-- Pagination -->
-                                <div class="simple-pagination" aria-label="Products pagination">
-                                    <a href="#"><i class="fas fa-chevron-left"></i></a>
+                                <div class="simple-pagination" id="admin-product-pagination" aria-label="Products pagination">
+                                    <a href="#" id="admin-product-pagination-btn"><i class="fas fa-chevron-left"></i></a>
                                     <a href="#" class="active">1</a>
                                     <a href="#">2</a>
                                     <a href="#">3</a>
                                     <a href="#"><i class="fas fa-chevron-right"></i></a>
                                 </div>
                                 <!-- Pagination -->
+
+                                <!-- Empty View -->
+                                <div class="empty-results visually-hidden" id="admin-product-empty-view">
+                                    <div class="empty-icon"><i class="fas fa-search"></i></div>
+                                    <h4>No products found</h4>
+                                    <p>We couldn't find anything that matches your filters.</p>
+                                </div>
+                                <!-- Empty View -->
                             </div>
                         </div>
                         <!-- Products Management -->
@@ -342,7 +364,8 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
         <script src="assets/js/notification.js"></script>
-        <script src="assets/js/admin.js"></script>
+        <script src="assets/js/admin-dashboard.js"></script>
+        <script src="assets/js/admin-product.js"></script>
     </body>
 
 </html>

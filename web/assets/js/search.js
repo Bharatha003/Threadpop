@@ -95,8 +95,8 @@ async function searchProduct(firstResult) {
 
     if (response.ok) {
         const json = await response.json();
+        
         if (json.status) {
-            console.log(json);
             updateProductView(json);
         } else {
             notifyError(json.message);

@@ -3,11 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
-function adminOnLoadFunctions() {
-    loadDashboardData();
-}
-
-// Dashboard---
 async function loadDashboardData() {
     const response = await fetch("LoadDashboardData");
 
@@ -60,6 +55,3 @@ async function loadDashboardData() {
         notifyError("Something went wrong with dashboard data loading!");
     }
 }
-
-
-
