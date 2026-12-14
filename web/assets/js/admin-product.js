@@ -44,7 +44,6 @@ let productsCurrentPage = 0;
 
 function updateAdminProductTableView(json) {
 
-    //Table Rows
     const productContainer = document.getElementById("admin-product-container");
     productContainer.innerHTML = "";
 
@@ -63,6 +62,7 @@ function updateAdminProductTableView(json) {
         document.getElementById("admin-product-empty-view").classList.add("visually-hidden");
     }
 
+    //Table Rows
     json.allProductsList.forEach(product => {
         let tableData = `<tr>
                             <td>${product.id}</td>

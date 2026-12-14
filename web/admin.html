@@ -13,7 +13,7 @@
         <link href="assets/css/admin.css" rel="stylesheet">
     </head>
 
-    <body onload="loadDashboardData(); loadAdminProductTableData(0);">
+    <body onload="loadDashboardData(); loadAdminProductTableData(0); loadAdminOrderTableData(0);">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -41,8 +41,8 @@
                         <div class="nav nav-pills flex-column" role="tablist">
                             <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-dashboard" type="button" role="tab"><i class="fas fa-chart-line"></i>Dashboard</button>
                             <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-products" type="button" role="tab"><i class="fas fa-tshirt"></i>Products Management</button>
-                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-orders" type="button" role="tab"><i class="fas fa-shopping-bag"></i>Orders Management</button>
                             <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-customers" type="button" role="tab"><i class="fas fa-users"></i>Users Management</button>
+                            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-orders" type="button" role="tab"><i class="fas fa-shopping-bag"></i>Orders Management</button>
                         </div>
                     </div>
                 </div>
@@ -197,7 +197,7 @@
                                 <!-- Products Table -->
 
                                 <!-- Pagination -->
-                                <div class="simple-pagination" id="admin-product-pagination" aria-label="Products pagination">
+                                <div class="simple-pagination" id="admin-product-pagination">
                                     <a href="#" id="admin-product-pagination-btn"><i class="fas fa-chevron-left"></i></a>
                                     <a href="#" class="active">1</a>
                                     <a href="#">2</a>
@@ -216,61 +216,6 @@
                             </div>
                         </div>
                         <!-- Products Management -->
-
-                        <!-- Orders Management -->
-                        <div class="tab-pane fade" id="tab-orders" role="tabpanel">
-                            <h2 class="page-heading">Orders Management</h2>
-                            <div class="content-card">
-                                <!-- Search Bar -->
-                                <div class="toolbar">
-                                    <div class="search-box"><i class="fas fa-search"></i><input type="text" class="form-control" placeholder="Search orders" aria-label="Search orders"></div>
-                                </div>
-                                <!-- Search Bar -->
-
-                                <!-- Order Details -->
-                                <div class="table-responsive">
-                                    <table class="table table-custom">
-                                        <thead>
-                                            <tr>
-                                                <th>Order Id</th>
-                                                <th>Date</th>
-                                                <th>Items</th>
-                                                <th>Total</th>
-                                                <th>User Id</th>
-                                                <th>Status</th>
-                                                <th></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>#1042</td>
-                                                <td>2026-11-30</td>
-                                                <td>0</td>
-                                                <td>LKR 0.00</td>
-                                                <td>1</td>
-                                                <td><span>Pending</span></td>
-                                                <td>
-                                                    <button class="icon-btn" title="Change Status" data-bs-toggle="modal" data-bs-target="#orderModal" aria-label="Edit order">
-                                                        <i class="fas fa-pen"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <!-- Order Details -->
-
-                                <!-- Pagination -->
-                                <div class="simple-pagination" aria-label="Orders pagination">
-                                    <a href="#"><i class="fas fa-chevron-left"></i></a>
-                                    <a href="#" class="active">1</a>
-                                    <a href="#">2</a>
-                                    <a href="#"><i class="fas fa-chevron-right"></i></a>
-                                </div>
-                                <!-- Pagination -->
-                            </div>
-                        </div>
-                        <!-- Orders Management -->
 
                         <!-- Users Management -->
                         <div class="tab-pane fade" id="tab-customers" role="tabpanel">
@@ -321,7 +266,7 @@
                                 <!-- User Details -->
 
                                 <!-- Pagination -->
-                                <div class="simple-pagination" aria-label="Customers pagination">
+                                <div class="simple-pagination">
                                     <a href="#"><i class="fas fa-chevron-left"></i></a>
                                     <a href="#" class="active">1</a>
                                     <a href="#">2</a>
@@ -332,40 +277,126 @@
                         </div>
                         <!-- Users Management -->
 
+                        <!-- Orders Management -->
+                        <div class="tab-pane fade" id="tab-orders" role="tabpanel">
+                            <h2 class="page-heading">Orders Management</h2>
+
+                            <div class="content-card">
+                                <!-- Search Bar -->
+                                <div class="toolbar">
+                                    <div class="search-box"><i class="fas fa-search"></i><input type="text" id="admin-order-text" onkeyup="loadAdminOrderTableData(0);" 
+                                                                                                class="form-control" placeholder="Search orders" aria-label="Search orders"></div>
+
+                                    <select class="form-select" id="admin-order-sort" onchange="loadAdminOrderTableData(0);" aria-label="Filter orders">
+                                        <option>All</option>
+                                        <option>Delivered Products Only</option>
+                                        <option>Shipped Products Only</option>
+                                        <option>processing Products Only</option>
+                                        <option>Canceled Products Only</option>
+                                        <option>Pending Products Only</option>
+                                    </select>
+                                </div>
+                                <!-- Search Bar -->
+
+                                <!-- Order Details -->
+                                <div class="table-responsive" id="admin-order-table">
+                                    <table class="table table-custom">
+                                        <thead>
+                                            <tr>
+                                                <th>Order Id</th>
+                                                <th>Order Item Id</th>
+                                                <th>Date</th>
+                                                <th>Product Name</th>
+                                                <th>qty</th>
+                                                <th>Total</th>
+                                                <th>User Id</th>
+                                                <th>Status</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-order-container">
+                                            <tr>
+                                                <td>#1</td>
+                                                <td>1</td>
+                                                <td>2026-11-30</td>
+                                                <td><div class="table-title">Classic T-Shirt</div></td>
+                                                <td>0</td>
+                                                <td>LKR 0.00</td>
+                                                <td>1</td>
+                                                <td>Pending</td>
+                                                <td>
+                                                    <button type="button" class="icon-btn" id="admin-order-modal-btn" title="Edit Status">
+                                                        <i class="fas fa-pen"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!-- Order Details -->
+
+                                <!-- Pagination -->
+                                <div class="simple-pagination" id="admin-order-pagination">
+                                    <a href="#" id="admin-order-pagination-btn"><i class="fas fa-chevron-left"></i></a>
+                                    <a href="#" class="active">1</a>
+                                    <a href="#">2</a>
+                                    <a href="#"><i class="fas fa-chevron-right"></i></a>
+                                </div>
+                                <!-- Pagination -->
+
+                                <!-- Empty View -->
+                                <div class="empty-results visually-hidden" id="admin-order-empty-view">
+                                    <div class="empty-icon"><i class="fas fa-search"></i></div>
+                                    <h4>No orders found</h4>
+                                    <p>We couldn't find anything that matches your filters.</p>
+                                </div>
+                                <!-- Empty View -->
+                            </div>
+                        </div>
+                        <!-- Orders Management -->
+
                     </div>
                 </div>
                 <!-- Content -->
 
-            </div>
-        </div>
+                <!-- Order Status Modal -->
+                <div class="modal fade" id="admin-order-modal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="orderStatusModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content order-modal">
 
-        <!-- Order Status Modal -->
-        <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalTitle" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="orderModalTitle">Order #1042</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <label class="form-label" for="orderStatus">Order status</label>
-                        <select class="form-select" id="orderStatus">
-                            <option selected>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
-                        </select>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-custom" id="updateStatusBtn">Update status</button>
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="orderStatusModalLabel">
+                                    <i class="fas fa-pen me-2"></i>Edit Order Status
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <div class="modal-body">
+                                <p class="mb-3 text-muted">Order Item Id: #<strong id="admin-order-modal-id">1</strong></p>
+                                <label for="admin-order-modal-status" class="form-label">Status</label>
+                                <select class="form-select" id="admin-order-modal-status">
+                                    
+                                </select>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-custom" onclick="changeOrderStatus();">Change Status</button>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
+                <!-- Order Status Modal -->
+
             </div>
         </div>
-        <!-- Order Status Modal -->
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
         <script src="assets/js/notification.js"></script>
         <script src="assets/js/admin-dashboard.js"></script>
         <script src="assets/js/admin-product.js"></script>
+        <script src="assets/js/admin-order.js"></script>
     </body>
 
 </html>

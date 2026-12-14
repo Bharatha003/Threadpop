@@ -557,6 +557,39 @@ button.status-badge:hover {
     margin-bottom: 0.75rem;
 }
 
+/* ---------- Order status modal ---------- */
+.order-modal {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.order-modal .modal-header {
+    background: linear-gradient(45deg, var(--primary-yellow), var(--dark-yellow));
+    border-bottom: none;
+    padding: 1rem 1.5rem;
+}
+
+.order-modal .modal-title {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.order-modal .modal-body {
+    padding: 1.5rem;
+}
+
+.order-modal .modal-footer {
+    border-top: 2px solid var(--light-yellow);
+    padding: 1rem 1.5rem;
+    gap: 0.5rem;
+}
+
+.order-modal .btn-close:focus {
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+}
+
 /* ---------- Tablet and below ---------- */
 @media (max-width: 991.98px) {
     :root {
@@ -639,6 +672,28 @@ button.status-badge:hover {
     }
 }
 
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @keyframes shimmer {
     0%   {
         transform: translateX(-100%) translateY(-100%) rotate(45deg);
@@ -662,26 +717,23 @@ button.status-badge:hover {
     animation: slideInLeft 1s ease-out;
 }
 
-/* stat cards: left idan right wala wage ekin ekak slide wenawa (index hero wage) */
+/* stat cards: uda idan pahalata, ekin ekak */
 #tab-dashboard.active .row > div:nth-child(1) .stat-card {
-    animation: slideInLeft 1s ease-out 0.1s both;
+    animation: slideInDown 1s ease-out 0.1s backwards;
 }
 #tab-dashboard.active .row > div:nth-child(2) .stat-card {
-    animation: slideInLeft 1s ease-out 0.25s both;
+    animation: slideInDown 1s ease-out 0.25s backwards;
 }
 #tab-dashboard.active .row > div:nth-child(3) .stat-card {
-    animation: slideInRight 1s ease-out 0.25s both;
+    animation: slideInDown 1s ease-out 0.4s backwards;
 }
 #tab-dashboard.active .row > div:nth-child(4) .stat-card {
-    animation: slideInRight 1s ease-out 0.4s both;
+    animation: slideInDown 1s ease-out 0.55s backwards;
 }
 
-/* Recent orders: left, Low stock: right */
-#tab-dashboard.active .col-xl-8 > .content-card {
-    animation: slideInLeft 1s ease-out 0.5s both;
-}
-#tab-dashboard.active .col-xl-4 > .content-card {
-    animation: slideInRight 1s ease-out 0.6s both;
+/* Low stock: pahala idan udata */
+#tab-dashboard.active > .col-12 > .content-card {
+    animation: slideInUp 1s ease-out 0.7s backwards;
 }
 
 /* ===== Stat card hover (feature-card wage) ===== */
