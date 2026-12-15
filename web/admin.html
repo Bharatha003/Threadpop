@@ -13,7 +13,7 @@
         <link href="assets/css/admin.css" rel="stylesheet">
     </head>
 
-    <body onload="loadDashboardData(); loadAdminProductTableData(0); loadAdminOrderTableData(0);">
+    <body onload="loadDashboardData(); loadAdminProductTableData(0); loadAdminUserTableData(0); loadAdminOrderTableData(0);">
 
         <!-- Pop-up Notification -->
         <div id="toastContainer"></div>
@@ -220,45 +220,69 @@
                         <!-- Users Management -->
                         <div class="tab-pane fade" id="tab-customers" role="tabpanel">
                             <h2 class="page-heading">Users Management</h2>
+
                             <div class="content-card">
                                 <!-- Search Bar -->
                                 <div class="toolbar">
-                                    <div class="search-box"><i class="fas fa-search"></i><input type="text" class="form-control" placeholder="Search by name or email" aria-label="Search customers"></div>
+                                    <div class="search-box"><i class="fas fa-search"></i>
+                                        <input type="text" class="form-control" id="admin-user-text" onkeyup="loadAdminUserTableData(0);"
+                                               placeholder="Search users" aria-label="Search users">
+                                    </div>
+
+                                    <select class="form-select" id="admin-user-sort" onchange="loadAdminUserTableData(0);" aria-label="Filter orders">
+                                        <option>Old Users First</option>
+                                        <option>New Users First</option>
+                                        <option>Active Users Only</option>
+                                        <option>Inactive Users Only</option>
+                                        <option>Name: A to Z</option>
+                                        <option>Name: Z to A</option>
+                                    </select>
                                 </div>
                                 <!-- Search Bar -->
 
                                 <!-- User Details -->
-                                <div class="table-responsive">
+                                <div class="table-responsive" id="admin-user-table">
                                     <table class="table table-custom">
                                         <thead>
                                             <tr>
                                                 <th>Id</th>
-                                                <th>Full Name</th>
+                                                <th>First Name</th>
+                                                <th>Last Name</th>
                                                 <th>Email</th>
                                                 <th>Mobile</th>
                                                 <th>Joined Date</th>
-                                                <th>Orders</th>
+                                                <th>User Type</th>
                                                 <th>Status</th>
                                             </tr>
                                         </thead>
-                                        <tbody>
+                                        <tbody id="admin-user-container">
                                             <tr>
                                                 <td>1</td>
-                                                <td>Nimali Perera</td>
+                                                <td>Nimali</td>
+                                                <td>Perera</td>
                                                 <td>nimali@example.com</td>
                                                 <td>077 123 4567</td>
                                                 <td>2026-03-12</td>
-                                                <td>6</td>
-                                                <td><button type="button" class="status-badge status-active" title="Change Status">Active</button></td>
+                                                <td>User</td>
+                                                <td>
+                                                    <button type="button" class="status-badge status-active" title="Change Status">
+                                                        Active
+                                                    </button>
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <td>2</td>
-                                                <td>Dilini Rathnayake</td>
+                                                <td>Dilini</td>
+                                                <td>Rathnayake</td>
                                                 <td>dilini@example.com</td>
                                                 <td>070 456 7890</td>
                                                 <td>2026-09-30</td>
-                                                <td>1</td>
-                                                <td><button type="button" class="status-badge status-inactive" title="Change Status">Blocked</button></td>
+                                                <td>User</td>
+                                                <td>
+                                                    <button type="button" class="status-badge status-inactive" title="Change Status">
+                                                        Inactive
+                                                    </button>
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -266,13 +290,22 @@
                                 <!-- User Details -->
 
                                 <!-- Pagination -->
-                                <div class="simple-pagination">
-                                    <a href="#"><i class="fas fa-chevron-left"></i></a>
+                                <div class="simple-pagination" id="admin-user-pagination">
+                                    <a href="#" id="admin-user-pagination-btn"><i class="fas fa-chevron-left"></i></a>
                                     <a href="#" class="active">1</a>
                                     <a href="#">2</a>
+                                    <a href="#">3</a>
                                     <a href="#"><i class="fas fa-chevron-right"></i></a>
                                 </div>
                                 <!-- Pagination -->
+
+                                <!-- Empty View -->
+                                <div class="empty-results visually-hidden" id="admin-user-empty-view">
+                                    <div class="empty-icon"><i class="fas fa-search"></i></div>
+                                    <h4>No Users found</h4>
+                                    <p>We couldn't find anything that matches your filters.</p>
+                                </div>
+                                <!-- Empty View -->
                             </div>
                         </div>
                         <!-- Users Management -->
@@ -284,8 +317,10 @@
                             <div class="content-card">
                                 <!-- Search Bar -->
                                 <div class="toolbar">
-                                    <div class="search-box"><i class="fas fa-search"></i><input type="text" id="admin-order-text" onkeyup="loadAdminOrderTableData(0);" 
-                                                                                                class="form-control" placeholder="Search orders" aria-label="Search orders"></div>
+                                    <div class="search-box"><i class="fas fa-search"></i>
+                                        <input type="text" id="admin-order-text" onkeyup="loadAdminOrderTableData(0);" 
+                                               class="form-control" placeholder="Search orders" aria-label="Search orders">
+                                    </div>
 
                                     <select class="form-select" id="admin-order-sort" onchange="loadAdminOrderTableData(0);" aria-label="Filter orders">
                                         <option>All</option>
@@ -375,7 +410,7 @@
                                 <p class="mb-3 text-muted">Order Item Id: #<strong id="admin-order-modal-id">1</strong></p>
                                 <label for="admin-order-modal-status" class="form-label">Status</label>
                                 <select class="form-select" id="admin-order-modal-status">
-                                    
+
                                 </select>
                             </div>
 
@@ -396,6 +431,7 @@
         <script src="assets/js/notification.js"></script>
         <script src="assets/js/admin-dashboard.js"></script>
         <script src="assets/js/admin-product.js"></script>
+        <script src="assets/js/admin-user.js"></script>
         <script src="assets/js/admin-order.js"></script>
     </body>
 
